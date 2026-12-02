@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calificaciones y contacto | CineClub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- CSS base del equipo (lo crea Fernando) -->
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Estilos propios de esta página -->
+  <link rel="stylesheet" href="calificaciones.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <a class="logo" href="index.html">CineClub</a>
+    <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="peliculas.html">Películas</a>
+      <a href="series.html">Series</a>
+      <a href="anime.html">Anime</a>
+      <a href="recomendaciones.html">Recomendaciones</a>
+      <a href="calificaciones.html" class="activo">Calificaciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seccion" id="calificar">
+      <h1>Califica lo que viste</h1>
+      <p class="intro">Elige una nota del 1 al 10. Tu voto se guarda en este navegador.</p>
+      <div class="cuadricula" id="listaTitulos"></div>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <h2>Escríbenos</h2>
+      <p class="intro">¿Quieres sugerir una reseña? Cuéntanos.</p>
+      <form id="formContacto" class="formulario" novalidate>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name">
+        <span class="error" id="errNombre"></span>
+
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" autocomplete="email">
+        <span class="error" id="errCorreo"></span>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+        <span class="error" id="errMensaje"></span>
+
+        <button type="submit" class="boton">Enviar mensaje</button>
+        <p class="exito" id="exito" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>CineClub · Fernando, Astrid, Gian, Johan y Fabián</p>
+  </footer>
+
+  <script src="calificaciones.js"></script>
+</body>
+</html>
