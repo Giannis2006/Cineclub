@@ -27,7 +27,34 @@ function tarjeta(p) {
 
 const insignia = () => "";
 
-grid.innerHTML = PELICULAS.map(tarjeta).join("");
-$("contador").textContent = PELICULAS.length;
 
+const pasaMias = () => true;
+const buscador = $("buscador"), orden = $("orden"), contador = $("contador");
+
+function aplicar() {
+  const genero = document.querySelector('input[name="genero"]:checked').value;
+  const texto = limpio(buscador.value.trim());
+  const lista = PELICULAS.filter(p =>
+    (genero === "Todos" || p.generos.includes(genero)) &&
+    limpio(p.titulo).includes(texto) && pasaMias(p));
+
+  if (orden.value === "calificacion") lista.sort((a, b) => b.nota - a.nota);
+  if (orden.value === "recientes") lista.sort((a, b) => b.anio - a.anio);
+  if (orden.value === "antiguas") lista.sort((a, b) => a.anio - b.anio);
+  if (orden.value === "az") lista.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
+
+  contador.textContent = lista.length;
+  grid.innerHTML = lista.length ? lista.map(tarjeta).join("") : '<p class="vacio">No hay películas con esos filtros.</p>';
+}
+
+document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener("change", aplicar));
+buscador.addEventListener("input", aplicar);
+orden.addEventListener("change", aplicar);
+$("limpiar").addEventListener("click", () => {
+  document.querySelector('input[value="Todos"]').checked = true;
+  buscador.value = "";
+  orden.value = "calificacion";
+  aplicar();
+});
+aplicar();
 
