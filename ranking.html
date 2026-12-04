@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomendaciones | CineClub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ranking.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="marca" href="index.html">CineClub</a>
+    <nav class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="peliculas.html">Películas</a>
+      <a href="series.html">Series</a>
+      <a href="anime.html">Anime</a>
+      <a href="ranking.html" class="activo">Ranking</a>
+      <a href="acerca.html">Acerca de</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="contenedor">
+      <span class="eyebrow">RECOMENDACIONES</span>
+      <h1>Qué ver hoy</h1>
+      <p class="hero-desc">
+        Tops, listas temáticas y atajos para decidir rápido. Todo sale de las reseñas
+        y calificaciones (escala del 1 al 10) que el equipo subió a Películas y Series.
+      </p>
+      <div class="hero-stats" id="hero-stats"></div>
+      <nav class="atajos" aria-label="Secciones de esta página">
+        <a href="#tops">Top 10</a>
+        <a href="#generos">Mejor por género</a>
+        <a href="#listas">Listas temáticas</a>
+        <a href="#plataformas">Por plataforma</a>
+        <a href="#sorpresa">Sorpréndeme</a>
+      </nav>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <!-- TOP 10 -->
+    <section id="tops" class="bloque">
+      <div class="bloque-cab">
+        <div>
+          <h2>Top 10</h2>
+          <p>Los títulos mejor calificados del catálogo.</p>
+        </div>
+        <div class="tabs" id="tabs-top" role="tablist" aria-label="Tipo de top">
+          <button type="button" role="tab" class="tab activo" data-valor="pelicula" aria-selected="true">Películas</button>
+          <button type="button" role="tab" class="tab" data-valor="serie" aria-selected="false">Series</button>
+        </div>
+      </div>
+      <ol class="grid top" id="grid-top"></ol>
+    </section>
+
+    <!-- MEJOR POR GÉNERO -->
+    <section id="generos" class="bloque">
+      <div class="bloque-cab">
+        <div>
+          <h2>Mejor por género</h2>
+          <p>La película y la serie mejor calificadas de cada género.</p>
+        </div>
+      </div>
+      <div class="duelos" id="duelos"></div>
+    </section>
+
+    <!-- LISTAS TEMÁTICAS -->
+    <section id="listas" class="bloque">
+      <div class="bloque-cab">
+        <div>
+          <h2>Listas temáticas</h2>
+          <p>Para cada plan, estado de ánimo o cantidad de tiempo libre.</p>
+        </div>
+      </div>
+      <div id="listas-tematicas"></div>
+    </section>
+
+    <!-- POR PLATAFORMA -->
+    <section id="plataformas" class="bloque">
+      <div class="bloque-cab">
+        <div>
+          <h2>Qué ver en cada plataforma</h2>
+          <p>Lo mejor de cada servicio, mezclando películas y series.</p>
+        </div>
+        <div class="tabs" id="tabs-plataforma" role="tablist" aria-label="Plataforma"></div>
+      </div>
+      <div class="grid" id="grid-plataforma"></div>
+    </section>
+
+    <!-- SORPRÉNDEME -->
+    <section id="sorpresa" class="bloque">
+      <div class="bloque-cab">
+        <div>
+          <h2>¿No te decides? Sorpréndeme</h2>
+          <p>Elige qué te provoca y te proponemos algo con buena calificación.</p>
+        </div>
+      </div>
+      <div class="sorpresa">
+        <div class="sorpresa-controles">
+          <label>Tipo
+            <select id="sorp-tipo">
+              <option value="todos">Películas y series</option>
+              <option value="pelicula">Solo películas</option>
+              <option value="serie">Solo series</option>
+            </select>
+          </label>
+          <label>Género
+            <select id="sorp-genero"></select>
+          </label>
+          <label>Nota mínima
+            <select id="sorp-nota">
+              <option value="0">Cualquiera</option>
+              <option value="7">7.0 o más</option>
+              <option value="8" selected>8.0 o más</option>
+              <option value="9">9.0 o más</option>
+            </select>
+          </label>
+          <button type="button" id="sorp-boton" class="btn-primario">Sorpréndeme</button>
+        </div>
+        <div class="sorpresa-resultado" id="sorp-resultado" aria-live="polite">
+          <p class="vacio">Pulsa el botón y te elegimos algo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-inner">
+      <div>
+        <a class="marca" href="index.html">CineClub</a>
+        <p class="footer-sub">Proyecto colaborativo · Sistemas Colaborativos · UTP Veraguas</p>
+      </div>
+      <div class="footer-equipo">
+        <span class="footer-etiqueta">Equipo</span>
+        <p>Fernando · Astrid · Gian · Johan · Fabián</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="ranking-datos.js"></script>
+  <script src="ranking.js"></script>
+</body>
+</html>
