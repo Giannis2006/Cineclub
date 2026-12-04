@@ -58,3 +58,43 @@ $("limpiar").addEventListener("click", () => {
 });
 aplicar();
 
+const bloquePrivado = () => "";
+const enlazarPrivado = () => {};
+
+const ver = p => `
+  <section class="hero" style="--h:${p.hue}"><div class="contenedor hero-grid">${poster(p)}
+    <div><a class="volver" href="#peliculas">← Volver a películas</a>
+      <div class="eti">Reseña de película</div><h1>${p.titulo}</h1>
+      <div class="meta"><span>${p.anio}</span><span>${horas(p.duracion)}</span><span>${p.generos.join(" · ")}</span>
+        <span class="pill">★ ${p.nota.toFixed(1)} / 10</span></div></div></div></section>
+  <div class="contenedor cols">
+    <div><div class="eti">La mirada CineClub</div><h2>Sobre la película</h2><p>${p.sinopsis}</p>
+      <div class="caja"><div class="eti">¿Por qué ${p.nota.toFixed(1)}?</div><p>${p.justificacion}</p></div>
+      ${bloquePrivado()}</div>
+    <aside>
+      <div class="ficha"><h4>FICHA RÁPIDA</h4>
+        <div><span>Formato</span><strong>Película</strong></div><div><span>Director</span><strong>${p.director}</strong></div>
+        <div><span>Estreno</span><strong>${p.anio}</strong></div><div><span>Duración</span><strong>${horas(p.duracion)}</strong></div>
+        <div><span>Calificación</span><strong>${p.nota.toFixed(1)} / 10</strong></div>
+        <small>Calificación del equipo.</small></div>
+      <div class="ficha"><h4>DÓNDE VERLA</h4><div class="chips">${p.plataformas.map(x => `<em>${x}</em>`).join("")}</div>
+        <small>La disponibilidad depende de tu región.</small></div>
+    </aside></div>`;
+
+const catalogo = $("catalogo"), detalle = $("detalle");
+let yCatalogo = 0, enDetalle = false;
+
+function ruta() {
+  const p = PELICULAS.find(x => x.id === location.hash.slice(1));
+  if (p) {
+    if (!enDetalle) yCatalogo = scrollY;
+    enDetalle = true; catalogo.hidden = true; detalle.hidden = false;
+    detalle.innerHTML = ver(p); enlazarPrivado(p);
+    scrollTo(0, 0); document.title = `${p.titulo} | CineClub`;
+  } else {
+    detalle.hidden = true; catalogo.hidden = false; document.title = "Películas | CineClub";
+    if (enDetalle) { enDetalle = false; aplicar(); requestAnimationFrame(() => scrollTo(0, yCatalogo)); }
+  }
+}
+addEventListener("hashchange", ruta);
+ruta();
