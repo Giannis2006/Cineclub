@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Series | CineClub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="series.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="marca" href="index.html">CineClub</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="menu" id="menu-principal">
+      <a href="index.html">Inicio</a>
+      <a href="peliculas.html">Películas</a>
+      <a href="series.html" class="activo">Series</a>
+      <a href="anime.html">Anime</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="acerca.html">Acerca de</a>
+    </nav>
+  </header>
+
+  <!-- VISTA 1: CATÁLOGO DE SERIES -->
+  <div id="vista-catalogo">
+    <section class="hero-series">
+      <div class="contenedor hero-series-inner">
+        <span class="eyebrow">CATÁLOGO DE SERIES</span>
+        <h1>Series</h1>
+        <p class="hero-desc">
+          Reseñas, temporadas y plataformas para elegir tu próximo maratón. Todas nuestras calificaciones usan la escala oficial del 1 al 10.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong id="stat-total">50</strong>
+            <span>series reseñadas</span>
+          </div>
+          <div class="stat-pill">
+            <strong>10</strong>
+            <span>géneros filtrables</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="stat-promedio">8.8</strong>
+            <span>nota media</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="contenedor">
+      <section class="panel-controles" aria-label="Filtros y búsqueda">
+        <div class="fila-busqueda">
+          <div class="campo-busqueda">
+            <svg class="icono-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="buscador"
+              placeholder="Buscar por título, creador o plataforma..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="selectores">
+            <label class="select-wrap">
+              <span class="sr-only">Filtrar por plataforma</span>
+              <select id="filtro-plataforma">
+                <option value="Todas">Todas las plataformas</option>
+                <option value="Netflix">Netflix</option>
+                <option value="Max">Max</option>
+                <option value="Disney+">Disney+</option>
+                <option value="Prime Video">Prime Video</option>
+                <option value="Apple TV+">Apple TV+</option>
+                <option value="Paramount+">Paramount+</option>
+                <option value="Apple TV">Apple TV (Alquiler / Compra)</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="sr-only">Ordenar series</span>
+              <select id="orden-series">
+                <option value="nota-desc">Mejor calificadas</option>
+                <option value="anio-desc">Más recientes</option>
+                <option value="titulo-asc">Título (A – Z)</option>
+                <option value="temp-asc">Menos temporadas</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="filtros-genero" id="filtros-genero" role="group" aria-label="Filtrar por género">
+          <!-- Botones generados desde series.js con los 10 géneros oficiales -->
+        </div>
+
+        <div class="barra-estado">
+          <p id="contador-resultados">Mostrando 50 de 50 series</p>
+          <button type="button" id="btn-limpiar" class="btn-limpiar oculto">Limpiar filtros</button>
+        </div>
+      </section>
+
+      <section class="grid-series" id="grid-series" aria-live="polite">
+        <!-- Tarjetas generadas dinámicamente por series.js -->
+      </section>
+
+      <section class="estado-vacio oculto" id="estado-vacio">
+        <h2>No encontramos series con esos filtros</h2>
+        <p>Prueba cambiando el género, la plataforma o el texto de búsqueda.</p>
+        <button type="button" id="btn-reset-vacio" class="btn-primario">Ver todas las series</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- VISTA 2: DETALLE DE SERIE (ESTILO PROTOTIPO FIGMA) -->
+  <article id="vista-detalle" class="oculto" aria-live="polite">
+    <!-- Contenido inyectado dinámicamente al seleccionar una serie -->
+  </article>
+
+  <footer class="footer">
+    <div class="contenedor footer-inner">
+      <div>
+        <a class="marca" href="index.html">CineClub</a>
+        <p class="footer-sub">Proyecto colaborativo · Sistemas Colaborativos · UTP Veraguas</p>
+      </div>
+      <div class="footer-equipo">
+        <span class="footer-etiqueta">Equipo</span>
+        <p>Fernando · Astrid · Gian · Johan · Fabián</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="series.js"></script>
+</body>
+</html>
