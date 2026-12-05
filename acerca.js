@@ -1,0 +1,123 @@
+// ---------- Menú móvil ----------
+const btnMenu = document.getElementById("btnMenu");
+const menu = document.getElementById("menu");
+btnMenu.addEventListener("click", () => {
+  const abierto = menu.classList.toggle("abierto");
+  btnMenu.setAttribute("aria-expanded", abierto);
+});
+
+// ---------- Tu diario ----------
+// Lee las calificaciones privadas que guardan las páginas de cada título.
+// Clave compartida: "cineclub-calificaciones" -> { "anime-id": { nota, texto, fecha } }
+const CLAVE = "cineclub-calificaciones";
+const TIPOS = {
+  pelicula: { nombre: "Película", pagina: "peliculas.html" },
+  serie: { nombre: "Serie", pagina: "series.html" },
+  anime: { nombre: "Anime", pagina: "anime.html" }
+};
+
+function leerCalificaciones() {
+  try {
+    const datos = JSON.parse(localStorage.getItem(CLAVE));
+    return datos && typeof datos === "object" && !Array.isArray(datos) ? datos : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function tituloLegible(slug) {
+  const texto = slug.replace(/-/g, " ");
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function crear(etiqueta, clase, texto) {
+  const el = document.createElement(etiqueta);
+  if (clase) el.className = clase;
+  if (texto !== undefined) el.textContent = texto;
+  return el;
+}
+
+function pintarDiario() {
+  const datos = leerCalificaciones();
+  const lista = document.getElementById("listaDiario");
+  const vacio = document.getElementById("diarioVacio");
+  lista.textContent = "";
+
+  const entradas = Object.entries(datos)
+    .filter(([, v]) => v && Number(v.nota) >= 1 && Number(v.nota) <= 10)
+    .sort((a, b) => String(b[1].fecha || "").localeCompare(String(a[1].fecha || "")));
+
+  document.getElementById("statTotal").textContent = entradas.length;
+  const suma = entradas.reduce((acc, [, v]) => acc + Number(v.nota), 0);
+  document.getElementById("statPromedio").textContent =
+    entradas.length ? (suma / entradas.length).toLocaleString("es", { maximumFractionDigits: 1 }) : "—";
+  vacio.hidden = entradas.length > 0;
+
+  entradas.forEach(([id, v]) => {
+    const corte = id.indexOf("-");
+    const prefijo = corte > 0 ? id.slice(0, corte) : "";
+    const slug = corte > 0 ? id.slice(corte + 1) : id;
+    const tipo = TIPOS[prefijo];
+
+    const item = crear("article", "item");
+    item.appendChild(crear("span", "tipo", tipo ? tipo.nombre : "Título"));
+
+    const h3 = crear("h3");
+    if (tipo) {
+      const enlace = crear("a", "", tituloLegible(slug));
+      enlace.href = tipo.pagina + "#" + slug;
+      h3.appendChild(enlace);
+    } else {
+      h3.textContent = tituloLegible(slug);
+    }
+    item.appendChild(h3);
+
+    const nota = crear("div", "nota", String(v.nota));
+    nota.appendChild(crear("small", "", " / 10"));
+    item.appendChild(nota);
+
+    if (v.texto) item.appendChild(crear("p", "texto", v.texto));
+    if (v.fecha) {
+      const f = new Date(v.fecha);
+      if (!isNaN(f)) item.appendChild(crear("p", "fecha", "Calificado el " + f.toLocaleDateString("es")));
+    }
+    lista.appendChild(item);
+  });
+}
+
+pintarDiario();
+// Si calificas en otra pestaña, el diario se actualiza solo
+window.addEventListener("storage", (e) => { if (e.key === CLAVE) pintarDiario(); });
+
+// ---------- Formulario de contacto ----------
+const CORREO_EQUIPO = "cineclub@ejemplo.com"; // cámbialo por el correo real del equipo
+const form = document.getElementById("formContacto");
+const exito = document.getElementById("exito");
+
+function mostrarError(campo, idError, mensaje) {
+  document.getElementById(idError).textContent = mensaje;
+  campo.classList.toggle("invalido", mensaje !== "");
+  return mensaje === "";
+}
+
+form.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  exito.textContent = "";
+  const patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const okNombre = mostrarError(form.nombre, "errNombre",
+    form.nombre.value.trim().length < 2 ? "Escribe tu nombre (mínimo 2 letras)." : "");
+  const okCorreo = mostrarError(form.correo, "errCorreo",
+    !patronCorreo.test(form.correo.value.trim()) ? "Escribe un correo válido, por ejemplo nombre@correo.com." : "");
+  const okMensaje = mostrarError(form.mensaje, "errMensaje",
+    form.mensaje.value.trim().length < 10 ? "El mensaje debe tener al menos 10 caracteres." : "");
+
+  if (okNombre && okCorreo && okMensaje) {
+    // Sin servidor: abrimos el correo del usuario con el mensaje ya escrito
+    const asunto = encodeURIComponent("Mensaje desde CineClub de " + form.nombre.value.trim());
+    const cuerpo = encodeURIComponent(form.mensaje.value.trim() + "\n\nResponder a: " + form.correo.value.trim());
+    window.location.href = "mailto:" + CORREO_EQUIPO + "?subject=" + asunto + "&body=" + cuerpo;
+    exito.textContent = "Listo. Se abrió tu aplicación de correo para enviar el mensaje.";
+    form.reset();
+  }
+});
