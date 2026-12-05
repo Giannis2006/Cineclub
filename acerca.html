@@ -33,8 +33,12 @@
     <section class="hero">
       <div class="contenedor">
         <p class="etiqueta">Acerca de</p>
-        <h1>Reseñas y calificaciones, a tu manera</h1>
+        <h1 id="titulo">Reseñas y calificaciones, a tu manera</h1>
         <p class="lead">CineClub reúne reseñas de películas, series y anime escritas por nuestro equipo. Tú decides tu propia nota del 1 al 10, y solo tú la ves.</p>
+        <div class="acciones">
+          <a class="btn-primario" href="#diario">Ver tu diario</a>
+          <a class="btn-secundario" href="peliculas.html">Explorar películas</a>
+        </div>
         <div class="stats">
           <div class="stat"><strong id="statTotal">0</strong><span>Títulos que calificaste</span></div>
           <div class="stat"><strong id="statPromedio">—</strong><span>Tu promedio</span></div>
@@ -146,7 +150,26 @@
       </div>
     </div>
     <p class="copy">© 2026 CineClub · Fernando, Astrid, Gian, Johan y Fabián</p>
+    <p class="contenedor pista">Psst… esta página guarda dos secretos. Pista 1: haz triple clic en el título principal. Pista 2: escribe cómo se dice «amigo» en élfico.</p>
   </footer>
+
+  <!-- Easter egg 1: sala oscura -->
+  <div class="foco" id="foco" aria-hidden="true"></div>
+  <button type="button" class="btn-secundario salir-sala" id="salirSala" hidden>Salir de la sala</button>
+
+  <!-- Easter egg 2: puertas -->
+  <div class="puertas" id="puertas" role="dialog" aria-modal="true" aria-labelledby="puertaTitulo" hidden>
+    <div class="hoja izq"></div>
+    <div class="hoja der"></div>
+    <div class="tarjeta-puerta">
+      <h3 id="puertaTitulo">Las puertas se abren</h3>
+      <p>Solo los amigos llegan hasta aquí. Gracias por explorar CineClub: ahora sí, a ver una buena película.</p>
+      <div class="acciones" style="justify-content:center">
+        <a class="btn-primario" href="peliculas.html">Ir a Películas</a>
+        <button type="button" class="btn-secundario" id="cerrarPuertas">Cerrar</button>
+      </div>
+    </div>
+  </div>
 
   <script src="acerca.js"></script>
 </body>

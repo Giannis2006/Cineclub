@@ -121,3 +121,55 @@ form.addEventListener("submit", (evento) => {
     form.reset();
   }
 });
+
+
+// ---------- Easter egg 1: sala oscura ----------
+// Triple clic en el título principal: un foco de luz sigue al cursor.
+const titulo = document.getElementById("titulo");
+const salirSala = document.getElementById("salirSala");
+
+function moverFoco(e) {
+  document.body.style.setProperty("--x", e.clientX + "px");
+  document.body.style.setProperty("--y", e.clientY + "px");
+}
+function activarSala(activa) {
+  document.body.classList.toggle("sala", activa);
+  salirSala.hidden = !activa;
+  if (activa) window.addEventListener("pointermove", moverFoco);
+  else window.removeEventListener("pointermove", moverFoco);
+}
+titulo.addEventListener("click", (e) => {
+  if (e.detail === 3) activarSala(!document.body.classList.contains("sala"));
+});
+salirSala.addEventListener("click", () => activarSala(false));
+
+// ---------- Easter egg 2: las puertas ----------
+// Escribir "mellon" (amigo en élfico) en cualquier parte de la página.
+const puertas = document.getElementById("puertas");
+let escrito = "";
+
+function abrirPuertas() {
+  puertas.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => puertas.classList.add("abierta")));
+  document.getElementById("cerrarPuertas").focus();
+}
+function cerrarPuertas() {
+  puertas.classList.remove("abierta");
+  puertas.hidden = true;
+}
+document.getElementById("cerrarPuertas").addEventListener("click", cerrarPuertas);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    cerrarPuertas();
+    activarSala(false);
+    return;
+  }
+  const destino = e.target.tagName;
+  if (destino === "INPUT" || destino === "TEXTAREA" || e.key.length !== 1) return;
+  escrito = (escrito + e.key.toLowerCase()).slice(-6);
+  if (escrito === "mellon") {
+    escrito = "";
+    abrirPuertas();
+  }
+});
