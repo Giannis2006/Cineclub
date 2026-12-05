@@ -141,6 +141,14 @@ body.sala .foco { opacity: 1; }
 .tarjeta-puerta h3 { font-size: 1.6rem; margin-bottom: .5rem; }
 .tarjeta-puerta p { color: var(--desc); }
 
+/* Easter egg 3: el chasquido */
+.chasquido { display: inline-grid; place-items: center; vertical-align: middle; margin-left: .5rem; padding: 2px; border: 0; background: none; color: #d4a017; opacity: .4; cursor: pointer; transition: opacity .2s, transform .2s; }
+.chasquido:hover, .chasquido:focus-visible { opacity: 1; transform: scale(1.15); }
+.polvo { opacity: 0; visibility: hidden; pointer-events: none; }
+.particula { position: fixed; z-index: 55; width: 4px; height: 4px; border-radius: 50%; background: var(--cian-claro); pointer-events: none; }
+.aviso { position: fixed; top: 1rem; left: 50%; z-index: 70; max-width: calc(100% - 2rem); padding: .8rem 1.4rem; text-align: center; font-weight: 600; background: var(--tarjeta); border: 1px solid var(--cian); border-radius: 12px; box-shadow: 0 0 40px rgba(103, 232, 249, .3); opacity: 0; transform: translate(-50%, -20px); pointer-events: none; transition: opacity .4s, transform .4s; }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
 @media (prefers-reduced-motion: reduce) {
   .hoja, .tarjeta-puerta, .foco { transition: none; }
 }

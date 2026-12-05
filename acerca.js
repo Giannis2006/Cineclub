@@ -173,3 +173,71 @@ document.addEventListener("keydown", (e) => {
     abrirPuertas();
   }
 });
+
+
+// ---------- Easter egg 3: el chasquido ----------
+// Clic en el guantelete del pie: desaparece la mitad de las tarjetas. Otro clic y regresan.
+const botonChasquido = document.getElementById("chasquido");
+const aviso = document.getElementById("aviso");
+const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let desintegrados = [];
+let ocupado = false;
+let temporizadorAviso;
+
+function mostrarAviso(texto) {
+  aviso.textContent = texto;
+  aviso.classList.add("visible");
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => aviso.classList.remove("visible"), 4000);
+}
+
+function elegirMitad(selector) {
+  const lista = [...document.querySelectorAll(selector)].sort(() => Math.random() - 0.5);
+  return lista.slice(0, Math.floor(lista.length / 2));
+}
+
+function soltarParticulas(el, retraso) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement("span");
+    p.className = "particula";
+    p.style.left = r.left + Math.random() * r.width + "px";
+    p.style.top = r.top + Math.random() * r.height + "px";
+    document.body.appendChild(p);
+    const dx = 60 + Math.random() * 140;
+    const dy = -(30 + Math.random() * 110);
+    const anim = p.animate(
+      [{ transform: "translate(0, 0) scale(1)", opacity: 0.9 }, { transform: "translate(" + dx + "px, " + dy + "px) scale(.2)", opacity: 0 }],
+      { duration: 900 + Math.random() * 800, delay: retraso + Math.random() * 300, easing: "ease-out", fill: "backwards" }
+    );
+    anim.onfinish = () => p.remove();
+  }
+}
+
+function chasquido() {
+  if (ocupado) return;
+  ocupado = true;
+
+  if (desintegrados.length === 0) {
+    desintegrados = [...elegirMitad(".miembro"), ...elegirMitad(".paso")];
+    desintegrados.forEach((el, i) => {
+      const retraso = reducir ? 0 : i * 150;
+      if (!reducir) soltarParticulas(el, retraso);
+      const anim = el.animate(
+        [{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(6px)", transform: "translate(40px, -30px) scale(.9)" }],
+        { duration: reducir ? 1 : 1300, delay: retraso, fill: "forwards" }
+      );
+      anim.onfinish = () => { el.classList.add("polvo"); anim.cancel(); };
+    });
+    mostrarAviso("Perfectamente equilibrado, como todo debe estar");
+  } else {
+    desintegrados.forEach((el) => {
+      el.classList.remove("polvo");
+      el.animate([{ opacity: 0, transform: "scale(.95)" }, { opacity: 1, transform: "none" }], { duration: reducir ? 1 : 700 });
+    });
+    desintegrados = [];
+    mostrarAviso("Todo ha vuelto a su lugar");
+  }
+  setTimeout(() => { ocupado = false; }, reducir ? 100 : 2000);
+}
+botonChasquido.addEventListener("click", chasquido);
