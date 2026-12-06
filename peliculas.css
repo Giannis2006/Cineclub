@@ -1,0 +1,44 @@
+:root { --bg:#050B18; --bg2:#071225; --card:#111D35; --acento:#67E8F9; --acento2:#A5F3FC; --blanco:#FFFFFF; --texto:#CBD5E1; --suave:#94A3B8; --tenue:#64748B; --borde:rgba(103,232,249,.18); }
+* { box-sizing:border-box; margin:0; }
+body { font-family:"DM Sans",sans-serif; background:var(--bg); color:var(--texto); min-height:100vh; }
+a { color:inherit; text-decoration:none; }
+h1,h2,h3 { font-family:"Plus Jakarta Sans",sans-serif; color:var(--blanco); }
+.topbar { display:flex; align-items:center; gap:32px; padding:18px 40px; background:var(--bg2); border-bottom:1px solid var(--borde); position:sticky; top:0; z-index:10; }
+.marca { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:24px; color:var(--blanco); }
+.menu { display:flex; gap:28px; font-weight:500; }
+.menu a:hover { color:var(--acento2); }
+.menu .activo { color:var(--blanco); font-weight:600; }
+.contenedor { max-width:1280px; margin:0 auto; padding:32px 40px 64px; }
+.intro h1 { font-weight:800; font-size:40px; }
+.intro p { color:var(--suave); margin-top:6px; }
+#buscador { margin-left:auto; width:280px; padding:10px 16px; border-radius:10px; border:1px solid var(--borde); background:var(--card); color:var(--blanco); font:inherit; }
+#buscador::placeholder { color:var(--tenue); }
+#buscador:focus, select:focus { outline:2px solid var(--acento); }
+.layout { display:grid; grid-template-columns:250px 1fr; gap:40px; margin-top:32px; align-items:start; }
+.filtros-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; }
+.filtros h2 { font-weight:700; font-size:22px; }
+#limpiar { background:none; border:0; color:var(--acento); font:inherit; font-size:14px; cursor:pointer; }
+#limpiar:hover { color:var(--acento2); }
+fieldset { border:0; border-top:1px solid var(--borde); padding:18px 0; display:grid; gap:14px; }
+legend { font-weight:700; color:var(--blanco); padding-right:12px; }
+fieldset label { display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--suave); cursor:pointer; }
+fieldset label:hover { color:var(--blanco); }
+fieldset small { display:block; font-size:12px; color:var(--tenue); margin-top:2px; line-height:1.35; }
+input[type="radio"], input[type="checkbox"] { accent-color:var(--acento); width:16px; height:16px; margin-top:2px; flex:none; }
+.barra { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; color:var(--suave); font-size:15px; }
+.barra b { color:var(--blanco); }
+select { margin-left:10px; padding:9px 14px; border-radius:10px; border:1px solid var(--borde); background:var(--card); color:var(--blanco); font:inherit; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:24px; }
+.card { display:block; transition:transform .2s; }
+.card:hover { transform:translateY(-5px); }
+.poster { position:relative; aspect-ratio:2/3; border-radius:16px; overflow:hidden; display:flex; align-items:flex-end; padding:16px; border:1px solid var(--borde); background:linear-gradient(160deg,hsl(var(--h) 60% 30%),hsl(calc(var(--h) + 40) 50% 10%)); }
+.poster::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,#030917 0%,transparent 55%); }
+.fondo { position:absolute; top:36%; left:50%; transform:translate(-50%,-50%); font:800 72px "Plus Jakarta Sans",sans-serif; color:rgba(255,255,255,.12); }
+.poster-titulo { position:relative; z-index:1; font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:19px; line-height:1.1; text-transform:uppercase; color:var(--blanco); }
+.tag { position:absolute; top:12px; left:12px; z-index:1; font-size:11px; font-weight:700; letter-spacing:.1em; padding:5px 10px; border-radius:6px; background:rgba(6,16,33,.75); color:var(--acento2); border:1px solid var(--borde); }
+.info { display:flex; justify-content:space-between; gap:8px; margin-top:12px; }
+.info h3 { font-size:16px; font-weight:700; }
+.info p { font-size:13px; color:var(--tenue); margin-top:3px; }
+.nota { color:var(--acento); font-weight:700; font-size:14px; white-space:nowrap; }
+.poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.poster.con-imagen::after, .poster.con-imagen .poster-titulo, .poster.con-imagen .fondo { display:none; }

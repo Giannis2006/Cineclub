@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Películas | CineClub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="peliculas.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="marca" href="index.html">CineClub</a>
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="peliculas.html" class="activo">Películas</a>
+    <a href="series.html">Series</a>
+    <a href="anime.html">Anime</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="acerca.html">Acerca de</a>
+  </nav>
+  <input type="search" id="buscador" placeholder="Buscar títulos..." aria-label="Buscar títulos">
+</header>
+
+<main id="catalogo" class="contenedor">
+  <section class="intro">
+    <h1>Películas</h1>
+    <p>Reseñas y calificaciones del equipo para elegir qué ver esta noche.</p>
+  </section>
+  <div class="layout">
+    <aside class="filtros">
+      <div class="filtros-top"><h2>Filtros</h2><button type="button" id="limpiar">Limpiar</button></div>
+      <fieldset>
+        <legend>Género</legend>
+        <label><input type="radio" name="genero" value="Todos" checked> <span>Todos</span></label>
+        <label><input type="radio" name="genero" value="Aventura"> <span>Aventura</span></label>
+        <label><input type="radio" name="genero" value="Acción"> <span>Acción</span></label>
+        <label><input type="radio" name="genero" value="Ciencia ficción"> <span>Ciencia ficción</span></label>
+        <label><input type="radio" name="genero" value="Comedia"> <span>Comedia</span></label>
+        <label><input type="radio" name="genero" value="Drama"> <span>Drama</span></label>
+        <label><input type="radio" name="genero" value="Fantasía"> <span>Fantasía</span></label>
+        <label><input type="radio" name="genero" value="Animación"> <span>Animación</span></label>
+        <label><input type="radio" name="genero" value="Romance"> <span>Romance</span></label>
+        <label><input type="radio" name="genero" value="Suspenso / Thriller"> <span>Suspenso / Thriller</span></label>
+        <label><input type="radio" name="genero" value="Terror / Horror"> <span>Terror / Horror</span></label>
+      </fieldset>
+    </aside>
+    <section class="resultados">
+      <div class="barra">
+        <span><b id="contador">66</b> títulos encontrados</span>
+        <label>Ordenar por
+          <select id="orden">
+            <option value="calificacion">Mejor calificadas</option>
+            <option value="recientes">Más recientes</option>
+            <option value="antiguas">Más antiguas</option>
+            <option value="az">Orden A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid">
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<script src="peliculas-datos.js"></script>
+<script src="peliculas.js"></script>
+</body>
+</html>
