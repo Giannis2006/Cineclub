@@ -1,13 +1,9 @@
+
 const $ = id => document.getElementById(id);
-const grid = $("grid");
-const limpio = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const horas = m => `${Math.floor(m / 60)} h ${m % 60} min`;
-
-PELICULAS.forEach((p, i) => {
-  p.hue = (i * 47) % 360;
-  p.imagen = `imagenes/${p.id}.jpg`;
-});
-
+const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const horas = m => m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+const GEN = ["Aventura","Acción","Ciencia ficción","Comedia","Drama","Fantasía","Animación","Romance","Suspenso / Thriller","Terror / Horror"];
+PELICULAS.forEach((p, i) => { p.hue = (i * 47) % 360; p.imagen = `imagenes/peliculas/${p.id}.jpg`; });
 function poster(p) {
   return `<div class="poster" style="--h:${p.hue}">
     <span class="tag">PELÍCULA</span><span class="fondo">CV</span>
@@ -17,50 +13,41 @@ function poster(p) {
   </div>`;
 }
 
-function tarjeta(p) {
-  return `<a class="card" href="#${p.id}">${poster(p)}
-    <div class="info">
-      <div><h3>${p.titulo}</h3><p>${p.anio} · ${p.generos.slice(0, 2).join(" / ")}</p>${insignia(p)}</div>
-      <span class="nota">★ ${p.nota.toFixed(1)}</span>
-    </div></a>`;
+const CLAVE = "cineclub-calificaciones";
+function leer() { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } }
+function escribir(obj) { try { localStorage.setItem(CLAVE, JSON.stringify(obj)); return true; } catch (e) { return false; } }
+function bloquePrivado() {
+  return `<div class="privado"><div class="eti">Tu espacio privado</div>
+    <h2>Tu calificación y tu reseña</h2><span class="solo">Solo tú ves esto</span>
+    <label>Tu calificación: <b id="vnota"></b> / 10 ★ <input type="range" id="rng" min="1" max="10"></label>
+    <textarea id="txt" maxlength="500" placeholder="Escribe una nota para recordar qué te pareció…"></textarea>
+    <div class="fila"><small id="cont"></small>
+      <div><button id="borrar" type="button">Borrar</button><button id="guardar" type="button">Guardar en mi dispositivo</button></div></div>
+    <small id="msg">Se guarda solo en este navegador. Nadie más puede verlo.</small></div>`;
+}
+function enlazarPrivado(p) {
+  const clave = "pelicula-" + p.id, m = leer()[clave] || {};
+  const rng = $("rng"), txt = $("txt");
+  rng.value = m.nota || 5; txt.value = m.texto || "";
+  const pintar = () => { $("vnota").textContent = rng.value; $("cont").textContent = `${txt.value.length}/500`; };
+  rng.oninput = txt.oninput = pintar; pintar();
+  $("guardar").onclick = () => {
+    const todo = leer();
+    todo[clave] = { nota: Number(rng.value), texto: txt.value.trim(), fecha: new Date().toISOString().slice(0, 10) };
+    $("msg").textContent = escribir(todo) ? "Guardado en este dispositivo." : "No se pudo guardar en este navegador.";
+  };
+  $("borrar").onclick = () => {
+    const todo = leer(); delete todo[clave]; escribir(todo);
+    rng.value = 5; txt.value = ""; pintar(); $("msg").textContent = "Calificación borrada.";
+  };
 }
 
-const insignia = () => "";
 
-
-const pasaMias = () => true;
-const buscador = $("buscador"), orden = $("orden"), contador = $("contador");
-
-function aplicar() {
-  const genero = document.querySelector('input[name="genero"]:checked').value;
-  const texto = limpio(buscador.value.trim());
-  const lista = PELICULAS.filter(p =>
-    (genero === "Todos" || p.generos.includes(genero)) &&
-    limpio(p.titulo).includes(texto) && pasaMias(p));
-
-  if (orden.value === "calificacion") lista.sort((a, b) => b.nota - a.nota);
-  if (orden.value === "recientes") lista.sort((a, b) => b.anio - a.anio);
-  if (orden.value === "antiguas") lista.sort((a, b) => a.anio - b.anio);
-  if (orden.value === "az") lista.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
-
-  contador.textContent = lista.length;
-  grid.innerHTML = lista.length ? lista.map(tarjeta).join("") : '<p class="vacio">No hay películas con esos filtros.</p>';
-}
-
-document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener("change", aplicar));
-buscador.addEventListener("input", aplicar);
-orden.addEventListener("change", aplicar);
-$("limpiar").addEventListener("click", () => {
-  document.querySelector('input[value="Todos"]').checked = true;
-  buscador.value = "";
-  orden.value = "calificacion";
-  aplicar();
-});
-aplicar();
-
-const bloquePrivado = () => "";
-const enlazarPrivado = () => {};
-
+const insignia = p => { const m = leer()["pelicula-" + p.id]; return m ? `<span class="mia">Tu nota: ${m.nota}</span>` : ""; };
+const ini = t => t.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(w => w.length > 2 || /\d/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || t[0];
+const tarjeta = p => `<a class="pcard" href="#${p.id}"><div class="pc-img" style="--h:${p.hue}"><img class="pc-foto" src="${p.imagen}" alt="Póster de ${p.titulo}" loading="lazy" onload="this.parentElement.classList.add('con-foto')" onerror="this.remove()"><span class="tag">PELÍCULA</span><span class="pc-nota"><i>★</i> ${p.nota.toFixed(1)}</span><span class="pc-mono">${ini(p.titulo)}</span><div class="pc-tit"><b>${p.titulo}</b><small>${p.anio} · ${horas(p.duracion)}</small></div></div>
+<div class="pc-body"><h3>${p.titulo}</h3><p class="pc-meta">${p.anio} · ${horas(p.duracion)} · ${p.director}</p><div class="pc-tags">${p.generos.slice(0, 2).map(x => `<em>${x}</em>`).join("")}${insignia(p)}</div><p class="pc-sin">${p.sinopsis}</p>
+<div class="pc-foot"><span>${p.plataformas[0]}${p.plataformas.length > 1 ? " +" + (p.plataformas.length - 1) : ""} · Suscripción</span><span class="ver">Ver reseña →</span></div></div></a>`;
 const ver = p => `
   <section class="hero" style="--h:${p.hue}"><div class="contenedor hero-grid">${poster(p)}
     <div><a class="volver" href="#peliculas">← Volver a películas</a>
@@ -81,20 +68,33 @@ const ver = p => `
         <small>La disponibilidad depende de tu región.</small></div>
     </aside></div>`;
 
-const catalogo = $("catalogo"), detalle = $("detalle");
-let yCatalogo = 0, enDetalle = false;
 
+const bloqueSim = () => "";
+
+let g = "Todos";
+$("chips").innerHTML = ["Todos", ...GEN].map(x => `<button type="button" class="chip${x === "Todos" ? " on" : ""}" data-g="${x}">${x}</button>`).join("");
+$("plat").innerHTML = '<option value="Todas">Todas las plataformas</option>' + [...new Set(PELICULAS.flatMap(p => p.plataformas))].sort().map(x => `<option>${x}</option>`).join("");
+$("st-total").textContent = PELICULAS.length;
+$("st-media").textContent = (PELICULAS.reduce((a, p) => a + p.nota, 0) / PELICULAS.length).toFixed(1);
+
+function aplicar() {
+  const q = norm($("q").value.trim()), plat = $("plat").value, o = $("orden").value, mias = $("mias").checked, gu = leer();
+  const l = PELICULAS.filter(p => (g === "Todos" || p.generos.includes(g)) && (plat === "Todas" || p.plataformas.includes(plat))
+    && norm(p.titulo + " " + p.director + " " + p.plataformas.join(" ")).includes(q) && (!mias || gu["pelicula-" + p.id]));
+  l.sort(o === "nota" ? (a, b) => b.nota - a.nota : o === "rec" ? (a, b) => b.anio - a.anio : o === "ant" ? (a, b) => a.anio - b.anio : (a, b) => a.titulo.localeCompare(b.titulo, "es"));
+  $("cont").textContent = `Mostrando ${l.length} de ${PELICULAS.length} películas`;
+  $("lim").hidden = g === "Todos" && plat === "Todas" && !q && !mias;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.g === g));
+  $("grid").innerHTML = l.length ? l.map(tarjeta).join("") : '<p class="vacio">No encontramos películas con esos filtros. Prueba con otro género o búsqueda.</p>';
+}
+$("chips").onclick = e => { const b = e.target.closest(".chip"); if (b) { g = b.dataset.g; aplicar(); } };
+["q", "plat", "orden", "mias"].forEach(i => $(i).addEventListener(i === "q" ? "input" : "change", aplicar));
+$("lim").onclick = () => { g = "Todos"; $("q").value = ""; $("plat").value = "Todas"; $("mias").checked = false; aplicar(); };
+
+let y = 0, en = false;
 function ruta() {
   const p = PELICULAS.find(x => x.id === location.hash.slice(1));
-  if (p) {
-    if (!enDetalle) yCatalogo = scrollY;
-    enDetalle = true; catalogo.hidden = true; detalle.hidden = false;
-    detalle.innerHTML = ver(p); enlazarPrivado(p);
-    scrollTo(0, 0); document.title = `${p.titulo} | CineClub`;
-  } else {
-    detalle.hidden = true; catalogo.hidden = false; document.title = "Películas | CineClub";
-    if (enDetalle) { enDetalle = false; aplicar(); requestAnimationFrame(() => scrollTo(0, yCatalogo)); }
-  }
+  if (p) { if (!en) y = scrollY; en = true; $("v-cat").hidden = true; $("v-det").hidden = false; $("v-det").innerHTML = ver(p) + bloqueSim(p); enlazarPrivado(p); scrollTo(0, 0); document.title = `${p.titulo} | CineClub`; }
+  else { $("v-det").hidden = true; $("v-cat").hidden = false; document.title = "Películas | CineClub"; if (en) { en = false; aplicar(); requestAnimationFrame(() => scrollTo(0, y)); } }
 }
-addEventListener("hashchange", ruta);
-ruta();
+addEventListener("hashchange", ruta); aplicar(); ruta();
