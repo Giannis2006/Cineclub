@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series | CineClub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="series.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="marca" href="index.html">CineClub</a>
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="peliculas.html">Películas</a>
+    <a href="series.html" class="activo">Series</a>
+    <a href="anime.html">Anime</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="acerca.html">Acerca de</a>
+  </nav>
+  <input type="search" id="buscador" placeholder="Buscar series..." aria-label="Buscar series">
+</header>
+
+<main id="catalogo" class="contenedor">
+  <section class="intro">
+    <h1>Series</h1>
+    <p>Reseñas, temporadas y plataformas del equipo para elegir tu próximo maratón.</p>
+  </section>
+  <div class="layout">
+    <aside class="filtros">
+      <div class="filtros-top"><h2>Filtros</h2><button type="button" id="limpiar">Limpiar</button></div>
+      <fieldset>
+        <legend>Género</legend>
+        <label><input type="radio" name="genero" value="Todos" checked> <span>Todos</span></label>
+        <label><input type="radio" name="genero" value="Aventura"> <span>Aventura</span></label>
+        <label><input type="radio" name="genero" value="Acción"> <span>Acción</span></label>
+        <label><input type="radio" name="genero" value="Ciencia ficción"> <span>Ciencia ficción</span></label>
+        <label><input type="radio" name="genero" value="Comedia"> <span>Comedia</span></label>
+        <label><input type="radio" name="genero" value="Drama"> <span>Drama</span></label>
+        <label><input type="radio" name="genero" value="Fantasía"> <span>Fantasía</span></label>
+        <label><input type="radio" name="genero" value="Animación"> <span>Animación</span></label>
+        <label><input type="radio" name="genero" value="Romance"> <span>Romance</span></label>
+        <label><input type="radio" name="genero" value="Suspenso / Thriller"> <span>Suspenso / Thriller</span></label>
+        <label><input type="radio" name="genero" value="Terror / Horror"> <span>Terror / Horror</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Dónde ver</legend>
+        <select id="plataforma" class="select-filtro" aria-label="Filtrar por plataforma">
+          <option value="Todas">Todas las plataformas</option>
+          <option value="Netflix">Netflix</option>
+          <option value="HBO Max">HBO Max</option>
+          <option value="Disney+">Disney+</option>
+          <option value="Prime Video">Prime Video</option>
+          <option value="Apple TV+">Apple TV+</option>
+          <option value="Paramount+">Paramount+</option>
+          <option value="Apple TV">Apple TV (Alquiler / Compra)</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Mi lista</legend>
+        <label><input type="checkbox" id="solo-mias"> <span>Solo las que ya califiqué</span></label>
+      </fieldset>
+    </aside>
+    <section class="resultados">
+      <div class="barra">
+        <span><b id="contador">50</b> títulos encontrados</span>
+        <label>Ordenar por
+          <select id="orden">
+            <option value="calificacion">Mejor calificadas</option>
+            <option value="recientes">Más recientes</option>
+            <option value="antiguas">Más antiguas</option>
+            <option value="az">Orden A–Z</option>
+            <option value="temporadas">Menos temporadas</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid">
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="detalle" hidden></main>
+
+<div id="visor" class="visor" hidden role="dialog" aria-modal="true" aria-label="Visor de imagen">
+  <button type="button" class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar visor">✕</button>
+  <button type="button" class="visor-nav visor-prev" id="visor-prev" aria-label="Imagen anterior">‹</button>
+  <figure class="visor-figura">
+    <img id="visor-img" src="" alt="">
+    <figcaption id="visor-pie"></figcaption>
+  </figure>
+  <button type="button" class="visor-nav visor-next" id="visor-next" aria-label="Imagen siguiente">›</button>
+</div>
+
+<footer class="footer">
+  <div class="contenedor footer-inner">
+    <span><strong>CineClub</strong> · Proyecto de Sistemas Colaborativos (UTP Veraguas)</span>
+    <span>Equipo: Fernando · Astrid · Gian · Johan · Fabián</span>
+  </div>
+</footer>
+
+<script src="series-datos.js"></script>
+<script src="series.js"></script>
+</body>
+</html>
