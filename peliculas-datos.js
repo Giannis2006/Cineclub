@@ -1086,7 +1086,7 @@ const PELICULAS = [
    "Drama",
    "Aventura"
   ],
-  "nota": 5.3,
+  "nota": 6.5,
   "sinopsis": "Inspirada en hechos reales, sigue a dos medios hermanos que quedan a bordo de un yate en la bahía de Acapulco cuando el huracán Otis toca tierra.",
   "justificacion": "Se nota el esfuerzo por mostrar un huracán de verdad y está basada en hechos reales. Aun así, la historia se queda corta y no convence del todo.",
   "plataformas": [
