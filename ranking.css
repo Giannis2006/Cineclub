@@ -83,12 +83,12 @@ button, select { font: inherit; }
 .top li:nth-child(-n+3) .poster { border-color: var(--acento); box-shadow: 0 0 24px rgba(103, 232, 249, .25); }
 
 /* ---------- Mejor por género ---------- */
-.duelos { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; }
+.duelos { display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 20px; }
 .duelo { background: var(--card); border: 1px solid var(--borde); border-radius: 18px; padding: 20px; }
 .duelo h3 { font-size: 18px; margin-bottom: 14px; color: var(--acento2); }
-.duelo-par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.duelo-par { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .mini { display: flex; gap: 12px; align-items: flex-start; }
-.mini .poster { width: 64px; flex: none; border-radius: 10px; padding: 0; }
+.mini .poster { width: 56px; flex: none; border-radius: 10px; padding: 0; }
 .mini .poster .poster-titulo { display: none; }
 .mini .poster::after { display: none; }
 .mini .tag { display: none; }
