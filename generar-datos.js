@@ -2,7 +2,7 @@
 // CineClub — Generador de datos para la página de Recomendaciones
 // Responsable: Johan
 //
-// Lee peliculas-datos.js (Astrid) y series.js (Gian) y crea
+// Lee peliculas-datos.js (Astrid), series.js (Gian) y anime-datos.js (Fernando) y crea
 // ranking-datos.js con un catálogo unificado.
 //
 // Uso (desde la carpeta del repo):   node generar-datos.js
@@ -22,8 +22,16 @@ const inicio = textoSeries.indexOf("const SERIES");
 const fin = textoSeries.indexOf("\nconst estado");
 const SERIES = new Function(textoSeries.slice(inicio, fin) + "\n;return SERIES;")();
 
+// Anime: el archivo solo define la constante ANIMES
+const ANIMES = new Function(leer("anime-datos.js") + "\n;return ANIMES;")();
+
 // Nombres de plataformas unificados (Astrid usa "HBO Max", Gian usa "Max")
 const normalizar = (n) => (n === "Max" ? "HBO Max" : n);
+
+// Fernando usa "Suspenso" y "Terror"; en las demás páginas son "Suspenso / Thriller" y "Terror / Horror".
+// Se unifican para que las listas mezclen bien los tres tipos.
+const NOMBRE_GENERO = { "Suspenso": "Suspenso / Thriller", "Terror": "Terror / Horror" };
+const unificarGenero = (g) => NOMBRE_GENERO[g] || g;
 
 const catalogo = [];
 
@@ -65,6 +73,28 @@ SERIES.forEach((s) => {
   });
 });
 
+ANIMES.forEach((a, i) => {
+  const h = (i * 47) % 360; // mismo color de portada que anime.js
+  catalogo.push({
+    id: a.id,
+    tipo: "anime",
+    titulo: a.titulo,
+    anio: a.anio,
+    nota: a.nota,
+    generos: a.generos.map(unificarGenero),
+    // se descartan valores como "Sin confirmar"
+    plataformas: a.plataformas.filter((p) => !p.startsWith("Sin confirmar")),
+    episodiosTxt: a.episodios, // texto original, ej. "148 episodios"
+    episodios: parseInt(a.episodios, 10) || 0, // número, para filtrar maratones
+    estudio: a.estudio,
+    sinopsis: a.sinopsis,
+    porque: a.justificacion,
+    imagen: `imagenes/${a.id}.jpg`,
+    c1: `hsl(${h} 60% 30%)`,
+    c2: `hsl(${h + 40} 50% 10%)`,
+  });
+});
+
 const salida =
   "// Archivo generado con generar-datos.js. No lo edites a mano.\n" +
   "const CATALOGO = [\n" +
@@ -72,4 +102,4 @@ const salida =
   "\n];\n";
 
 fs.writeFileSync("ranking-datos.js", salida);
-console.log(`ranking-datos.js listo: ${PELICULAS.length} películas + ${SERIES.length} series = ${catalogo.length} títulos`);
+console.log(`ranking-datos.js listo: ${PELICULAS.length} películas + ${SERIES.length} series + ${ANIMES.length} anime = ${catalogo.length} títulos`);
