@@ -2,7 +2,7 @@
 // CineClub — Generador de datos para la página de Recomendaciones
 // Responsable: Johan
 //
-// Lee peliculas-datos.js (Astrid), series.js (Gian) y anime-datos.js (Fernando) y crea
+// Lee peliculas-datos.js (Astrid), series-datos.js (Gian) y anime-datos.js (Fernando) y crea
 // ranking-datos.js con un catálogo unificado.
 //
 // Uso (desde la carpeta del repo):   node generar-datos.js
@@ -15,12 +15,18 @@ const leer = (archivo) => fs.readFileSync(archivo, "utf8");
 // Películas: el archivo solo define la constante PELICULAS
 const PELICULAS = new Function(leer("peliculas-datos.js") + "\n;return PELICULAS;")();
 
-// Series: series.js mezcla datos y código de la página, así que solo
-// tomamos el bloque donde se define SERIES.
-const textoSeries = leer("series.js");
-const inicio = textoSeries.indexOf("const SERIES");
-const fin = textoSeries.indexOf("\nconst estado");
-const SERIES = new Function(textoSeries.slice(inicio, fin) + "\n;return SERIES;")();
+// Series: Gian movió los datos a series-datos.js (series.js ahora solo tiene el código de la página).
+// Si por alguna razón no existe, se intenta con el formato anterior (datos dentro de series.js).
+const fs_existe = (a) => fs.existsSync(a);
+let SERIES;
+if (fs_existe("series-datos.js")) {
+  SERIES = new Function(leer("series-datos.js") + "\n;return SERIES;")();
+} else {
+  const textoSeries = leer("series.js");
+  const inicio = textoSeries.indexOf("const SERIES");
+  const fin = textoSeries.indexOf("\nconst estado");
+  SERIES = new Function(textoSeries.slice(inicio, fin) + "\n;return SERIES;")();
+}
 
 // Anime: el archivo solo define la constante ANIMES
 const ANIMES = new Function(leer("anime-datos.js") + "\n;return ANIMES;")();
@@ -55,21 +61,31 @@ PELICULAS.forEach((p, i) => {
 });
 
 SERIES.forEach((s) => {
+  // La nota puede llamarse "nota" (versión nueva) o "calificacion" (versión anterior)
+  const nota = s.nota !== undefined ? s.nota : s.calificacion;
+  const paleta = s.paleta || [];
+  // Las plataformas pueden ser objetos { nombre, modalidad } o textos simples
+  const nombres = (s.plataformas || []).map((p) => normalizar(typeof p === "string" ? p : p.nombre));
+  const textoLargo = Array.isArray(s.justificacion) ? s.justificacion[0] : s.justificacion;
+  const poster = s.poster && s.poster.trim();
+  const hue = (SERIES.indexOf(s) * 47 + 190) % 360; // mismo color de portada que series.js
   catalogo.push({
     id: s.id,
     tipo: "serie",
     titulo: s.titulo,
     anio: s.anio,
-    nota: s.calificacion,
+    nota: nota,
     generos: s.generos,
-    plataformas: s.plataformas.map((p) => normalizar(p.nombre)),
+    plataformas: nombres,
     temporadas: s.temporadas,
     episodios: s.episodios,
     sinopsis: s.sinopsis,
-    porque: s.veredicto,
-    imagen: s.poster || "",
-    c1: (s.paleta || [])[0] || "#111D35",
-    c2: (s.paleta || [])[1] || "#071225",
+    porque: s.veredicto || textoLargo || "",
+    // Igual que series.js: si hay "poster" se usa ese (puede ser un enlace de internet);
+    // si no, imagenes/series/<id>.jpg
+    imagen: poster || `imagenes/series/${s.id}.jpg`,
+    c1: paleta[0] || `hsl(${hue} 60% 30%)`,
+    c2: paleta[1] || `hsl(${(hue + 40) % 360} 50% 10%)`,
   });
 });
 
