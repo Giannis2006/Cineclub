@@ -11,7 +11,8 @@
 <body>
 <header class="topbar">
   <a class="marca" href="index.html">CineClub</a>
-  <nav class="menu">
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu">
     <a href="index.html">Inicio</a>
     <a href="peliculas.html">Películas</a>
     <a href="series.html" class="activo">Series</a>
@@ -29,7 +30,8 @@
   </section>
   <div class="layout">
     <aside class="filtros">
-      <div class="filtros-top"><h2>Filtros</h2><button type="button" id="limpiar">Limpiar</button></div>
+      <div class="filtros-top"><button type="button" class="filtros-toggle" id="toggle-filtros" aria-expanded="false" aria-controls="filtros-cuerpo"><span>Filtros</span><span class="filtros-badge" id="filtros-badge">Todos</span><span class="filtros-flecha" aria-hidden="true">▾</span></button><button type="button" id="limpiar">Limpiar</button></div>
+      <div class="filtros-cuerpo" id="filtros-cuerpo">
       <fieldset>
         <legend>Género</legend>
         <label><input type="radio" name="genero" value="Todos" checked> <span>Todos</span></label>
@@ -48,6 +50,7 @@
         <legend>Mi lista</legend>
         <label><input type="checkbox" id="solo-mias"> <span>Solo las que ya califiqué</span></label>
       </fieldset>
+      </div>
     </aside>
     <section class="resultados">
       <div class="barra">

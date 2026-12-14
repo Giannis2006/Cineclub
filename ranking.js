@@ -236,3 +236,13 @@ renderDuelos();
 renderListas();
 iniciarPlataformas();
 iniciarSorpresa();
+
+// Menú hamburguesa móvil
+const btnBurger = document.getElementById("burger");
+const navMenu = document.getElementById("menu");
+if (btnBurger && navMenu) {
+  btnBurger.addEventListener("click", () => {
+    const abierto = navMenu.classList.toggle("abierto");
+    btnBurger.setAttribute("aria-expanded", String(abierto));
+  });
+}

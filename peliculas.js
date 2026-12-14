@@ -227,3 +227,49 @@ function ruta() {
 }
 addEventListener("hashchange", ruta);
 ruta();
+
+// Menú hamburguesa móvil
+const btnBurger = document.getElementById("burger");
+const navMenu = document.getElementById("menu");
+if (btnBurger && navMenu) {
+  btnBurger.addEventListener("click", () => {
+    const abierto = navMenu.classList.toggle("abierto");
+    btnBurger.setAttribute("aria-expanded", String(abierto));
+  });
+}
+
+// Acordeón de filtros en móvil
+const btnFiltros = document.getElementById("toggle-filtros");
+const asideFiltros = document.querySelector(".filtros");
+const badgeFiltros = document.getElementById("filtros-badge");
+
+function actualizarBadgeFiltros() {
+  if (!badgeFiltros) return;
+  const gen = document.querySelector('input[name="genero"]:checked')?.value || "Todos";
+  const soloMias = document.getElementById("solo-mias")?.checked;
+  if (gen === "Todos" && !soloMias) {
+    badgeFiltros.textContent = "Todos";
+  } else if (gen !== "Todos" && soloMias) {
+    badgeFiltros.textContent = `${gen} · Mi lista`;
+  } else if (soloMias) {
+    badgeFiltros.textContent = "Mi lista";
+  } else {
+    badgeFiltros.textContent = gen;
+  }
+}
+
+if (btnFiltros && asideFiltros) {
+  btnFiltros.addEventListener("click", () => {
+    if (window.innerWidth > 860) return;
+    const abierto = asideFiltros.classList.toggle("abierto");
+    btnFiltros.setAttribute("aria-expanded", String(abierto));
+  });
+  document.querySelectorAll('input[name="genero"], #solo-mias').forEach(el => {
+    el.addEventListener("change", actualizarBadgeFiltros);
+  });
+  const btnLimpiar = document.getElementById("limpiar");
+  if (btnLimpiar) {
+    btnLimpiar.addEventListener("click", () => setTimeout(actualizarBadgeFiltros, 0));
+  }
+  actualizarBadgeFiltros();
+}

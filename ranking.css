@@ -148,3 +148,41 @@ select { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borde)
   .sorpresa { padding: 20px; }
   .sorpresa-controles label, select, .btn-primario { width: 100%; }
 }
+
+/* Menú hamburguesa móvil */
+.burger {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--blanco);
+  margin: 4px 0;
+}
+
+@media (max-width: 860px) {
+  .burger {
+    display: block;
+    order: 2;
+  }
+  .menu {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
+    order: 3;
+    width: 100%;
+    overflow-x: visible;
+    white-space: normal;
+  }
+  .menu.abierto {
+    display: flex;
+  }
+}
