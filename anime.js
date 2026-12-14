@@ -53,3 +53,40 @@ $("limpiar").addEventListener("click", () => {
 });
 aplicar();
 
+
+const ver = p => `
+  <section class="hero" style="--h:${p.hue}"><div class="contenedor hero-grid">${poster(p)}
+    <div><a class="volver" href="#anime">← Volver a anime</a>
+      <div class="eti">Reseña de anime</div><h1>${p.titulo}</h1>
+      <div class="meta"><span>${p.anio}</span><span>${p.episodios}</span><span>${p.generos.join(" · ")}</span>
+        <span class="pill">★ ${p.nota.toFixed(1)} / 10</span></div></div></div></section>
+  <div class="contenedor cols">
+    <div><div class="eti">La mirada CineClub</div><h2>Sobre el anime</h2><p>${p.sinopsis}</p>
+      <div class="caja"><div class="eti">¿Por qué ${p.nota.toFixed(1)}?</div><p>${p.justificacion}</p></div></div>
+    <aside>
+      <div class="ficha"><h4>FICHA RÁPIDA</h4>
+        <div><span>Formato</span><strong>Anime</strong></div><div><span>Estudio</span><strong>${p.estudio}</strong></div>
+        <div><span>Estreno</span><strong>${p.anio}</strong></div><div><span>Episodios</span><strong>${p.episodios}</strong></div>
+        <div><span>Calificación</span><strong>${p.nota.toFixed(1)} / 10</strong></div>
+        <small>Calificación del equipo.</small></div>
+      <div class="ficha"><h4>DÓNDE VERLA</h4><div class="chips">${p.plataformas.map(x => `<em>${x}</em>`).join("")}</div>
+        <small>La disponibilidad depende de tu región.</small></div>
+    </aside></div>`;
+
+const catalogo = $("catalogo"), detalle = $("detalle");
+let yCatalogo = 0, enDetalle = false;
+
+function ruta() {
+  const p = ANIMES.find(x => x.id === location.hash.slice(1));
+  if (p) {
+    if (!enDetalle) yCatalogo = scrollY;
+    enDetalle = true; catalogo.hidden = true; detalle.hidden = false;
+    detalle.innerHTML = ver(p);
+    scrollTo(0, 0); document.title = `${p.titulo} | CineClub`;
+  } else {
+    detalle.hidden = true; catalogo.hidden = false; document.title = "Anime | CineClub";
+    if (enDetalle) { enDetalle = false; aplicar(); requestAnimationFrame(() => scrollTo(0, yCatalogo)); }
+  }
+}
+addEventListener("hashchange", ruta);
+ruta();
