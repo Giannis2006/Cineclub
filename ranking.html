@@ -29,7 +29,7 @@
       <h1>Qué ver hoy</h1>
       <p class="hero-desc">
         Tops, listas temáticas y atajos para decidir rápido. Todo sale de las reseñas
-        y calificaciones (escala del 1 al 10) que el equipo subió a Películas y Series.
+        y calificaciones (escala del 1 al 10) que el equipo subió a Películas, Series y Anime.
       </p>
       <div class="hero-stats" id="hero-stats"></div>
       <nav class="atajos" aria-label="Secciones de esta página">
@@ -48,11 +48,12 @@
       <div class="bloque-cab">
         <div>
           <h2>Top 10</h2>
-          <p>Los títulos mejor calificados del catálogo.</p>
+          <p>Lo mejor calificado de cada categoría.</p>
         </div>
         <div class="tabs" id="tabs-top" role="tablist" aria-label="Tipo de top">
           <button type="button" role="tab" class="tab activo" data-valor="pelicula" aria-selected="true">Películas</button>
           <button type="button" role="tab" class="tab" data-valor="serie" aria-selected="false">Series</button>
+          <button type="button" role="tab" class="tab" data-valor="anime" aria-selected="false">Anime</button>
         </div>
       </div>
       <ol class="grid top" id="grid-top"></ol>
@@ -63,7 +64,7 @@
       <div class="bloque-cab">
         <div>
           <h2>Mejor por género</h2>
-          <p>La película y la serie mejor calificadas de cada género.</p>
+          <p>La película, la serie y el anime mejor calificados de cada género.</p>
         </div>
       </div>
       <div class="duelos" id="duelos"></div>
@@ -85,7 +86,7 @@
       <div class="bloque-cab">
         <div>
           <h2>Qué ver en cada plataforma</h2>
-          <p>Lo mejor de cada servicio, mezclando películas y series.</p>
+          <p>Lo mejor de cada servicio, mezclando películas, series y anime.</p>
         </div>
         <div class="tabs" id="tabs-plataforma" role="tablist" aria-label="Plataforma"></div>
       </div>
@@ -104,9 +105,10 @@
         <div class="sorpresa-controles">
           <label>Tipo
             <select id="sorp-tipo">
-              <option value="todos">Películas y series</option>
+              <option value="todos">Películas, series y anime</option>
               <option value="pelicula">Solo películas</option>
               <option value="serie">Solo series</option>
+              <option value="anime">Solo anime</option>
             </select>
           </label>
           <label>Género
