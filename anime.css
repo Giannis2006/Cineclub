@@ -77,3 +77,16 @@ select { margin-left:10px; padding:9px 14px; border-radius:10px; border:1px soli
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
 .chips em { font-style:normal; font-size:13px; padding:7px 12px; border-radius:99px; background:rgba(103,232,249,.1); border:1px solid var(--borde); color:var(--acento2); }
 @media (max-width:860px) { .hero-grid { grid-template-columns:130px 1fr; gap:18px; } .hero h1 { font-size:28px; } .cols { grid-template-columns:1fr; gap:20px; } }
+.mia { display:inline-block; margin-top:6px; font-size:12px; font-weight:700; color:var(--acento2); background:rgba(103,232,249,.1); border:1px solid var(--borde); padding:3px 9px; border-radius:99px; }
+.privado { margin-top:28px; padding:24px 28px; border-radius:20px; border:1px solid var(--borde); background:var(--card); }
+.privado h2 { font-size:24px; margin:8px 0 10px; }
+.solo { display:inline-block; font-size:12px; font-weight:700; color:var(--acento2); border:1px solid var(--borde); border-radius:99px; padding:4px 12px; margin-bottom:18px; }
+.privado label { display:flex; align-items:center; gap:12px; color:var(--texto); }
+.privado b { color:var(--acento); min-width:22px; }
+#rng { flex:1; accent-color:var(--acento); }
+#txt { width:100%; min-height:110px; margin-top:16px; padding:14px; border-radius:12px; border:1px solid var(--borde); background:var(--bg); color:var(--blanco); font:inherit; resize:vertical; }
+.fila { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+.fila small, #msg { color:var(--tenue); font-size:12px; }
+.privado button { padding:10px 18px; border-radius:10px; border:1px solid var(--borde); background:transparent; color:var(--texto); font:inherit; font-weight:600; cursor:pointer; margin-left:8px; }
+#guardar { background:#0063E5; border-color:#0063E5; color:var(--blanco); }
+#guardar:hover { background:#0483EE; }
