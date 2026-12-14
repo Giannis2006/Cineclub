@@ -2,29 +2,36 @@
 // CineClub — Recomendaciones: tops, listas temáticas y sorpresa
 // Responsable: Johan
 // Usa CATALOGO (ranking-datos.js), generado con generar-datos.js
-// a partir de las películas de Astrid y las series de Gian.
+// a partir de las películas de Astrid, las series de Gian y el anime de Fernando.
 // =========================================================
 
 const $ = (id) => document.getElementById(id);
 
 const GENEROS = ["Acción", "Aventura", "Ciencia ficción", "Comedia", "Drama", "Fantasía", "Animación", "Romance", "Suspenso / Thriller", "Terror / Horror"];
-const PLATAFORMAS = ["Netflix", "Prime Video", "HBO Max", "Disney+", "Paramount+"];
+const PLATAFORMAS = ["Netflix", "Prime Video", "HBO Max", "Disney+", "Paramount+", "Crunchyroll"];
+// Géneros propios del anime (solo se usan en el filtro de Sorpréndeme)
+const GENEROS_ANIME = ["Shonen", "Seinen", "Mecha", "Isekai", "Sobrenatural"];
 
 // ---------- Utilidades ----------
 const esc = (t) => String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const porNota = (a, b) => b.nota - a.nota || b.anio - a.anio || a.titulo.localeCompare(b.titulo, "es");
 const mejores = (lista, n) => [...lista].sort(porNota).slice(0, n);
 const tieneGenero = (x, g) => x.generos.includes(g);
-const etiqueta = (x) => (x.tipo === "serie" ? "SERIE" : "PELÍCULA");
-const enlace = (x) => (x.tipo === "serie" ? `series.html#${x.id}` : `peliculas.html#${x.id}`);
+const ETIQUETAS = { pelicula: "PELÍCULA", serie: "SERIE", anime: "ANIME" };
+const PAGINAS = { pelicula: "peliculas.html", serie: "series.html", anime: "anime.html" };
+const etiqueta = (x) => ETIQUETAS[x.tipo];
+const enlace = (x) => `${PAGINAS[x.tipo]}#${x.id}`;
 const duracionTxt = (min) => `${Math.floor(min / 60)} h ${min % 60} min`;
-const detalle = (x) =>
-  x.tipo === "serie"
-    ? `${x.temporadas} ${x.temporadas === 1 ? "temporada" : "temporadas"} · ${x.episodios} episodios`
-    : duracionTxt(x.duracion);
+const detalle = (x) => {
+  if (x.tipo === "serie") return `${x.temporadas} ${x.temporadas === 1 ? "temporada" : "temporadas"} · ${x.episodios} episodios`;
+  if (x.tipo === "anime") return x.episodiosTxt;
+  return duracionTxt(x.duracion);
+};
 
 const PELICULAS = CATALOGO.filter((x) => x.tipo === "pelicula");
 const SERIES = CATALOGO.filter((x) => x.tipo === "serie");
+const ANIMES = CATALOGO.filter((x) => x.tipo === "anime");
+const POR_TIPO = { pelicula: PELICULAS, serie: SERIES, anime: ANIMES };
 
 // ---------- Componentes ----------
 function poster(x, conTitulo = true) {
@@ -47,7 +54,7 @@ function tarjeta(x, puesto) {
       <div>
         <h3>${esc(x.titulo)}</h3>
         <p>${x.anio} · ${esc(x.generos.slice(0, 2).join(" / "))}</p>
-        <span class="plat">${esc(x.plataformas.join(" · "))}</span>
+        ${x.plataformas.length ? `<span class="plat">${esc(x.plataformas.join(" · "))}</span>` : ""}
       </div>
       <span class="nota">★ ${x.nota.toFixed(1)}</span>
     </div>
@@ -87,14 +94,14 @@ function renderStats() {
     [CATALOGO.length, "títulos"],
     [PELICULAS.length, "películas"],
     [SERIES.length, "series"],
+    [ANIMES.length, "anime"],
     [promedio.toFixed(1), "nota promedio"],
   ].map(([n, t]) => `<div class="stat"><b>${n}</b>${t}</div>`).join("");
 }
 
 // ---------- Top 10 ----------
 function renderTop(tipo) {
-  const base = tipo === "serie" ? SERIES : PELICULAS;
-  $("grid-top").innerHTML = mejores(base, 10).map((x, i) => `<li>${tarjeta(x, i + 1)}</li>`).join("");
+  $("grid-top").innerHTML = mejores(POR_TIPO[tipo], 10).map((x, i) => `<li>${tarjeta(x, i + 1)}</li>`).join("");
 }
 
 // ---------- Mejor por género ----------
@@ -102,9 +109,10 @@ function renderDuelos() {
   $("duelos").innerHTML = GENEROS.map((g) => {
     const peli = mejores(PELICULAS.filter((x) => tieneGenero(x, g)), 1)[0];
     const serie = mejores(SERIES.filter((x) => tieneGenero(x, g)), 1)[0];
+    const anime = mejores(ANIMES.filter((x) => tieneGenero(x, g)), 1)[0];
     return `<article class="duelo">
       <h3>${esc(g)}</h3>
-      <div class="duelo-par">${mini(peli, "PELÍCULA")}${mini(serie, "SERIE")}</div>
+      <div class="duelo-par">${mini(peli, "PELÍCULA")}${mini(serie, "SERIE")}${mini(anime, "ANIME")}</div>
     </article>`;
   }).join("");
 }
@@ -132,8 +140,16 @@ const LISTAS = [
     filtro: (x) => x.tipo === "pelicula" && x.duracion < 105 },
   { titulo: "Miniseries para un fin de semana", desc: "Una sola temporada, historia completa y sin compromiso.",
     filtro: (x) => x.tipo === "serie" && x.temporadas === 1 },
-  { titulo: "Para maratonear", desc: "Series largas para cuando no quieres que se acabe.",
-    filtro: (x) => x.tipo === "serie" && x.episodios >= 60 },
+  { titulo: "Para maratonear", desc: "Series y anime largos para cuando no quieres que se acabe.",
+    filtro: (x) => x.tipo !== "pelicula" && x.episodios >= 60 },
+  { titulo: "Shonen imprescindibles", desc: "Acción, amistad y personajes que no se rinden.",
+    filtro: (x) => x.tipo === "anime" && tieneGenero(x, "Shonen") },
+  { titulo: "Anime para empezar (hasta 26 episodios)", desc: "Historias cortas y completas si eres nuevo en el anime.",
+    filtro: (x) => x.tipo === "anime" && x.episodios <= 26 },
+  { titulo: "Anime de los 90 y antes de 2005", desc: "Los clásicos que abrieron el camino.",
+    filtro: (x) => x.tipo === "anime" && x.anio < 2005 },
+  { titulo: "Anime que te llega al corazón", desc: "Drama y romance para sentir de verdad.",
+    filtro: (x) => x.tipo === "anime" && (tieneGenero(x, "Drama") || tieneGenero(x, "Romance")) },
   { titulo: "Clásicos que siguen vigentes", desc: "Títulos de antes de 2006 que envejecieron muy bien.",
     filtro: (x) => x.anio <= 2005 && x.nota >= 8 },
 ];
@@ -141,9 +157,12 @@ const LISTAS = [
 function renderListas() {
   $("listas-tematicas").innerHTML = LISTAS.map((l) => {
     const items = mejores(CATALOGO.filter(l.filtro), 10);
-    const peli = items.filter((x) => x.tipo === "pelicula").length;
-    const serie = items.length - peli;
-    const resumen = [peli ? `${peli} película${peli > 1 ? "s" : ""}` : "", serie ? `${serie} serie${serie > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
+    const cuenta = (tipo) => items.filter((x) => x.tipo === tipo).length;
+    const resumen = [
+      [cuenta("pelicula"), "película", "películas"],
+      [cuenta("serie"), "serie", "series"],
+      [cuenta("anime"), "anime", "anime"],
+    ].filter(([n]) => n).map(([n, uno, varios]) => `${n} ${n === 1 ? uno : varios}`).join(" · ");
     return `<section class="lista">
       <div class="lista-cab"><h3>${esc(l.titulo)}</h3><span>${resumen}</span></div>
       <p class="lista-desc">${esc(l.desc)}</p>
@@ -168,7 +187,7 @@ function iniciarPlataformas() {
 
 // ---------- Sorpréndeme ----------
 function iniciarSorpresa() {
-  $("sorp-genero").innerHTML = `<option value="todos">Cualquiera</option>` + GENEROS.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+  $("sorp-genero").innerHTML = `<option value="todos">Cualquiera</option>` + [...GENEROS, ...GENEROS_ANIME].map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
 
   let ultimo = null; // para no repetir el mismo título dos veces seguidas
 
