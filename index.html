@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineClub | Inicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="marca" href="index.html">CineClub</a>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu">
+    <a href="index.html" class="activo">Inicio</a>
+    <a href="peliculas.html">Películas</a>
+    <a href="series.html">Series</a>
+    <a href="anime.html">Anime</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="acerca.html">Acerca de</a>
+  </nav>
+</header>
+
+<main>
+  <section class="banner" id="banner" aria-live="polite"></section>
+  <section class="contenedor bloque">
+    <div class="sorp"><div>
+      <span class="eti">¿No sabes qué ver?</span><h2>Déjanos elegir por ti</h2>
+      <p>Elige un tipo y un género, y te proponemos algo bien calificado.</p>
+      <div class="chips" id="sorp-tipo">
+        <button type="button" class="chip on" data-t="todos">Todo</button><button type="button" class="chip" data-t="pelicula">Películas</button>
+        <button type="button" class="chip" data-t="serie">Series</button><button type="button" class="chip" data-t="anime">Anime</button>
+      </div>
+      <div class="sorp-fila"><select id="sorp-gen" aria-label="Género"></select><button type="button" class="btn" id="sorp-btn">Sorpréndeme</button></div>
+    </div>
+    <div class="sorp-res" id="sorp-res" aria-live="polite"><p>Pulsa el botón y te elegimos algo.</p></div></div>
+  </section>
+  <section class="contenedor bloque">
+    <div class="accesos">
+      <a class="acceso" href="peliculas.html" style="--h:210"><h2>Películas</h2><p>Historias completas para una noche inolvidable.</p><div class="acc-pie"><span><strong id="n-pelicula">66</strong> títulos</span><em>Ver catálogo →</em></div></a>
+      <a class="acceso" href="series.html" style="--h:260"><h2>Series</h2><p>Mundos que crecen capítulo a capítulo.</p><div class="acc-pie"><span><strong id="n-serie">50</strong> títulos</span><em>Ver catálogo →</em></div></a>
+      <a class="acceso" href="anime.html" style="--h:320"><h2>Anime</h2><p>Universos visuales sin límites.</p><div class="acc-pie"><span><strong id="n-anime">30</strong> títulos</span><em>Ver catálogo →</em></div></a>
+    </div>
+  </section>
+  <div class="contenedor" id="filas"></div>
+</main>
+
+<footer class="footer"><div class="contenedor footer-in">
+  <div><a class="marca" href="index.html">CineClub</a><p>Proyecto colaborativo · Sistemas Colaborativos · UTP Veraguas</p></div>
+  <div><span class="eti">Equipo</span><p>Fernando · Astrid · Gian · Johan · Fabián</p></div>
+</div></footer>
+
+<script src="peliculas-datos.js"></script>
+<script src="series-datos.js"></script>
+<script src="anime-datos.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
