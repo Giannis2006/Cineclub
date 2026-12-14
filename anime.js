@@ -88,15 +88,106 @@ function enlazarPrivado(p) {
   };
 }
 
+function extraerYoutubeId(valor) {
+  if (!valor) return "";
+  const limpioVal = String(valor).trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(limpioVal)) return limpioVal;
+  const match = limpioVal.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : "";
+}
+
+function bloqueTrailer(p) {
+  const ytId = extraerYoutubeId(p.trailer);
+  if (ytId) {
+    const thumb = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+    return `<section class="media-bloque">
+      <div class="eti">Avance oficial</div>
+      <h3>Tráiler</h3>
+      <div class="trailer-marco" id="trailer-marco">
+        <button type="button" class="trailer-fachada" id="btn-play-trailer" data-yt="${ytId}" aria-label="Reproducir tráiler de ${p.titulo}">
+          <img src="${thumb}" alt="Miniatura del tráiler de ${p.titulo}" loading="lazy">
+          <div class="trailer-overlay">
+            <span class="play-circulo" aria-hidden="true">▶</span>
+            <span class="trailer-texto">Reproducir tráiler oficial</span>
+            <span class="trailer-sub">${p.titulo} (${p.anio})</span>
+          </div>
+        </button>
+      </div>
+      <div class="trailer-pie">
+        <a class="trailer-link" href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
+      </div>
+    </section>`;
+  }
+
+  const query = encodeURIComponent(`${p.titulo} ${p.anio} anime trailer oficial`);
+  return `<section class="media-bloque">
+    <div class="eti">Avance oficial</div>
+    <h3>Tráiler</h3>
+    <a class="trailer-vacio" href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">
+      <div class="trailer-vacio-izq">
+        <span class="play-circulo" aria-hidden="true">▶</span>
+        <div>
+          <div class="trailer-texto">Ver tráiler de ${p.titulo}</div>
+          <div class="trailer-sub">Abre los avances oficiales en YouTube</div>
+        </div>
+      </div>
+      <span class="trailer-cta">Buscar en YouTube ↗</span>
+    </a>
+  </section>`;
+}
+
+function enlazarTrailer(p) {
+  const btn = $("btn-play-trailer");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const ytId = btn.dataset.yt;
+    const marco = $("trailer-marco");
+    marco.innerHTML = `<iframe
+      src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0"
+      title="Tráiler de ${p.titulo}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>`;
+  });
+}
+
+function bloquePorQue(p) {
+  const tieneFuentes = typeof p.imdb === "number" && typeof p.sensacine === "number";
+  const badgesNota = tieneFuentes
+    ? `<div class="fuentes-nota">
+        <span class="fuente-badge">IMDb <strong>${p.imdb.toFixed(1)} / 10</strong></span>
+        <span class="fuente-badge">SensaCine <strong>${p.sensacine.toFixed(1)} / 5</strong></span>
+        <span class="fuente-badge">Promedio <strong>${p.nota.toFixed(1)} / 10</strong></span>
+      </div>`
+    : `<div class="fuentes-nota">
+        <span class="fuente-badge">Nota CineClub <strong>${p.nota.toFixed(1)} / 10</strong></span>
+      </div>`;
+
+  const parrafosHtml = Array.isArray(p.justificacion)
+    ? p.justificacion.map(x => `<p>${x}</p>`).join("")
+    : `<p>${p.justificacion || ""}</p>`;
+
+  const veredictoHtml = p.veredicto
+    ? `<p class="veredicto"><strong>Veredicto:</strong> ${p.veredicto}</p>`
+    : "";
+
+  return `<div class="caja">
+    <div class="eti">¿Por qué ${p.nota.toFixed(1)}?</div>
+    ${badgesNota}
+    ${parrafosHtml}
+    ${veredictoHtml}
+  </div>`;
+}
+
 const ver = p => `
   <section class="hero" style="--h:${p.hue}"><div class="contenedor hero-grid">${poster(p)}
-    <div><a class="volver" href="#anime">← Volver a anime</a>
+    <div><a class="volver" id="btn-volver" href="javascript:void(0)">← Volver a anime</a>
       <div class="eti">Reseña de anime</div><h1>${p.titulo}</h1>
       <div class="meta"><span>${p.anio}</span><span>${p.episodios}</span><span>${p.generos.join(" · ")}</span>
         <span class="pill">★ ${p.nota.toFixed(1)} / 10</span></div></div></div></section>
   <div class="contenedor cols">
     <div><div class="eti">La mirada CineClub</div><h2>Sobre el anime</h2><p>${p.sinopsis}</p>
-      <div class="caja"><div class="eti">¿Por qué ${p.nota.toFixed(1)}?</div><p>${p.justificacion}</p></div>
+      ${bloquePorQue(p)}
+      ${bloqueTrailer(p)}
       ${bloquePrivado()}</div>
     <aside>
       <div class="ficha"><h4>FICHA RÁPIDA</h4>
@@ -116,7 +207,17 @@ function ruta() {
   if (p) {
     if (!enDetalle) yCatalogo = scrollY;
     enDetalle = true; catalogo.hidden = true; detalle.hidden = false;
-    detalle.innerHTML = ver(p); enlazarPrivado(p);
+    detalle.innerHTML = ver(p);
+    enlazarTrailer(p);
+    enlazarPrivado(p);
+    const btnVolver = $("btn-volver");
+    if (btnVolver) {
+      btnVolver.addEventListener("click", (e) => {
+        e.preventDefault();
+        history.replaceState(null, "", location.pathname + location.search);
+        ruta();
+      });
+    }
     scrollTo(0, 0); document.title = `${p.titulo} | CineClub`;
   } else {
     detalle.hidden = true; catalogo.hidden = false; document.title = "Anime | CineClub";

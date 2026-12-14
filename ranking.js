@@ -35,10 +35,9 @@ const POR_TIPO = { pelicula: PELICULAS, serie: SERIES, anime: ANIMES };
 
 // ---------- Componentes ----------
 function poster(x, conTitulo = true) {
-  const img = x.imagen
-    ? `<img src="${esc(x.imagen)}" alt="Póster de ${esc(x.titulo)}" loading="lazy"
-         onload="this.parentElement.classList.add('con-imagen')" onerror="this.remove()">`
-    : "";
+  const src = (x.imagen && x.imagen.trim()) ? x.imagen.trim() : `imagenes/${x.id}.jpg`;
+  const img = `<img src="${esc(src)}" alt="Póster de ${esc(x.titulo)}" loading="lazy"
+         onload="this.parentElement.classList.add('con-imagen')" onerror="this.remove()">`;
   return `<div class="poster" style="--c1:${x.c1};--c2:${x.c2}">
     <span class="tag">${etiqueta(x)}</span>
     ${conTitulo ? `<span class="poster-titulo">${esc(x.titulo)}</span>` : ""}

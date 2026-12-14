@@ -45,26 +45,13 @@
         <label><input type="radio" name="genero" value="Terror / Horror"> <span>Terror / Horror</span></label>
       </fieldset>
       <fieldset>
-        <legend>Dónde ver</legend>
-        <select id="plataforma" class="select-filtro" aria-label="Filtrar por plataforma">
-          <option value="Todas">Todas las plataformas</option>
-          <option value="Netflix">Netflix</option>
-          <option value="HBO Max">HBO Max</option>
-          <option value="Disney+">Disney+</option>
-          <option value="Prime Video">Prime Video</option>
-          <option value="Apple TV+">Apple TV+</option>
-          <option value="Paramount+">Paramount+</option>
-          <option value="Apple TV">Apple TV (Alquiler / Compra)</option>
-        </select>
-      </fieldset>
-      <fieldset>
         <legend>Mi lista</legend>
         <label><input type="checkbox" id="solo-mias"> <span>Solo las que ya califiqué</span></label>
       </fieldset>
     </aside>
     <section class="resultados">
       <div class="barra">
-        <span><b id="contador">50</b> títulos encontrados</span>
+        <span><b id="contador">0</b> títulos encontrados</span>
         <label>Ordenar por
           <select id="orden">
             <option value="calificacion">Mejor calificadas</option>
@@ -102,5 +89,6 @@
 
 <script src="series-datos.js"></script>
 <script src="series.js"></script>
+<script src="transicion.js"></script>
 </body>
 </html>

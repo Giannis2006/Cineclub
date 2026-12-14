@@ -14,6 +14,7 @@ function extraerYoutubeId(valor) {
 
 SERIES.forEach((s, i) => {
   s.hue = (i * 47 + 190) % 360;
+  s.nota = Number(s.calificacion ?? s.nota ?? 0);
   s.imagen = (s.poster && s.poster.trim()) ? s.poster.trim() : `imagenes/series/${s.id}.jpg`;
   s.fondoUrl = (s.fondo && s.fondo.trim()) ? s.fondo.trim() : `imagenes/series/fondos/${s.id}.jpg`;
 });
@@ -47,16 +48,14 @@ function escribir(obj) { try { localStorage.setItem(CLAVE, JSON.stringify(obj));
 const insignia = s => { const m = leer()["serie-" + s.id]; return m ? `<span class="mia">Tu nota: ${m.nota}</span>` : ""; };
 const pasaMias = s => !$("solo-mias").checked || !!leer()["serie-" + s.id];
 
-const buscador = $("buscador"), orden = $("orden"), plataforma = $("plataforma"), contador = $("contador");
+const buscador = $("buscador"), orden = $("orden"), contador = $("contador");
 
 function aplicar() {
   const genero = document.querySelector('input[name="genero"]:checked').value;
-  const plat = plataforma.value;
   const texto = limpio(buscador.value.trim());
 
   const lista = SERIES.filter(s =>
     (genero === "Todos" || s.generos.includes(genero)) &&
-    (plat === "Todas" || s.plataformas.some(p => p.nombre === plat)) &&
     (texto === "" || limpio(s.titulo).includes(texto) || limpio(s.creador).includes(texto) ||
       s.plataformas.some(p => limpio(p.nombre).includes(texto))) &&
     pasaMias(s));
@@ -74,10 +73,8 @@ function aplicar() {
 document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener("change", aplicar));
 buscador.addEventListener("input", aplicar);
 orden.addEventListener("change", aplicar);
-plataforma.addEventListener("change", aplicar);
 $("limpiar").addEventListener("click", () => {
   document.querySelector('input[value="Todos"]').checked = true;
-  plataforma.value = "Todas";
   buscador.value = "";
   orden.value = "calificacion";
   $("solo-mias").checked = false;
@@ -271,7 +268,29 @@ function bloqueRelacionadas(s) {
   </section>`;
 }
 
-const ver = s => `
+const ver = s => {
+  const tieneFuentes = typeof s.imdb === "number" && typeof s.sensacine === "number";
+  const badgesNota = tieneFuentes
+    ? `<div class="fuentes-nota">
+        <span class="fuente-badge">IMDb <strong>${s.imdb.toFixed(1)} / 10</strong></span>
+        <span class="fuente-badge">SensaCine <strong>${s.sensacine.toFixed(1)} / 5</strong></span>
+        <span class="fuente-badge">Promedio <strong>${s.nota.toFixed(1)} / 10</strong></span>
+      </div>`
+    : `<div class="fuentes-nota">
+        <span class="fuente-badge">Nota CineClub <strong>${s.nota.toFixed(1)} / 10</strong></span>
+      </div>`;
+  const filasFuentes = tieneFuentes
+    ? `<div><span>IMDb</span><strong>${s.imdb.toFixed(1)} / 10</strong></div>
+       <div><span>SensaCine</span><strong>${s.sensacine.toFixed(1)} / 5</strong></div>
+       <div><span>Promedio CineClub</span><strong>${s.nota.toFixed(1)} / 10</strong></div>
+       <small>Promedio de IMDb (/10) y SensaCine (/5 × 2).</small>`
+    : `<div><span>Calificación CineClub</span><strong>${s.nota.toFixed(1)} / 10</strong></div>
+       <small>Valoración del equipo CineClub.</small>`;
+  const parrafosJustificacion = Array.isArray(s.justificacion)
+    ? s.justificacion.map(p => `<p>${p}</p>`).join("")
+    : `<p>${s.justificacion || ""}</p>`;
+
+  return `
   <section class="hero" id="hero-detalle" style="--h:${s.hue}">
     <img class="hero-backdrop" src="${s.fondoUrl}" alt="" aria-hidden="true"
          onload="this.parentElement.classList.add('con-fondo')" onerror="this.remove()">
@@ -285,12 +304,8 @@ const ver = s => `
     <div class="cols">
       <div><div class="eti">La mirada CineClub</div><h2>Sobre la serie</h2><p>${s.sinopsis}</p>
         <div class="caja"><div class="eti">¿Por qué ${s.nota.toFixed(1)}?</div>
-          <div class="fuentes-nota">
-            <span class="fuente-badge">IMDb <strong>${s.imdb.toFixed(1)} / 10</strong></span>
-            <span class="fuente-badge">SensaCine <strong>${s.sensacine.toFixed(1)} / 5</strong></span>
-            <span class="fuente-badge">Promedio <strong>${s.nota.toFixed(1)} / 10</strong></span>
-          </div>
-          <p>${s.justificacion}</p>
+          ${badgesNota}
+          ${parrafosJustificacion}
           <p class="veredicto"><strong>Veredicto:</strong> ${s.veredicto}</p></div>
         ${bloqueTrailer(s)}
         <section class="media-bloque" id="bloque-galeria" hidden>
@@ -306,16 +321,14 @@ const ver = s => `
           <div><span>Estreno</span><strong>${s.anio}</strong></div>
           <div><span>Temporadas</span><strong>${tempLargo(s.temporadas)}</strong></div>
           <div><span>Episodios</span><strong>${s.episodios}</strong></div>
-          <div><span>IMDb</span><strong>${s.imdb.toFixed(1)} / 10</strong></div>
-          <div><span>SensaCine</span><strong>${s.sensacine.toFixed(1)} / 5</strong></div>
-          <div><span>Promedio CineClub</span><strong>${s.nota.toFixed(1)} / 10</strong></div>
-          <small>Promedio de IMDb (/10) y SensaCine (/5 × 2).</small></div>
+          ${filasFuentes}</div>
         <div class="ficha"><h4>DÓNDE VERLA</h4>
           <div class="chips">${s.plataformas.map(p => `<em>${p.nombre} <span>· ${p.modalidad}</span></em>`).join("")}</div>
           <small>La disponibilidad depende de tu región.</small></div>
       </aside></div>
     ${bloqueRelacionadas(s)}
   </div>`;
+};
 
 const catalogo = $("catalogo"), detalle = $("detalle");
 let yCatalogo = 0, enDetalle = false;

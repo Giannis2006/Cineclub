@@ -17,7 +17,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 108,
-  "director": "Tim Miller"
+  "director": "Tim Miller",
+  "veredicto": "Irreverente, ágil y con mucha personalidad; perfecta si buscas acción sin filtros y humor ácido."
  },
  {
   "id": "avengers-infinity-war",
@@ -36,7 +37,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 149,
-  "director": "Anthony Russo y Joe Russo"
+  "director": "Anthony Russo y Joe Russo",
+  "veredicto": "Un espectáculo épico donde el villano se roba la película y deja uno de los finales más impactantes del cine de superhéroes."
  },
  {
   "id": "spider-man-sin-camino-a-casa",
@@ -55,7 +57,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 148,
-  "director": "Jon Watts"
+  "director": "Jon Watts",
+  "veredicto": "Un regalo para cualquier seguidor del trepamuros que logra equilibrar nostalgia, humor y emoción genuina."
  },
  {
   "id": "john-wick",
@@ -73,7 +76,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 101,
-  "director": "Chad Stahelski"
+  "director": "Chad Stahelski",
+  "veredicto": "Cine de acción puro, elegante y coreografiado al milímetro que revitalizó el género."
  },
  {
   "id": "mision-imposible-repercusion",
@@ -91,7 +95,8 @@ const PELICULAS = [
    "Paramount+"
   ],
   "duracion": 147,
-  "director": "Christopher McQuarrie"
+  "director": "Christopher McQuarrie",
+  "veredicto": "Adrenalina de primer nivel con acrobacias reales que la colocan en lo más alto del cine de acción moderno."
  },
  {
   "id": "mad-max-furia-en-el-camino",
@@ -109,7 +114,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 120,
-  "director": "George Miller"
+  "director": "George Miller",
+  "veredicto": "Una obra maestra del ritmo visual y la acción desenfrenada que no da un segundo de respiro."
  },
  {
   "id": "rapidos-y-furiosos-5in-control",
@@ -128,7 +134,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 130,
-  "director": "Justin Lin"
+  "director": "Justin Lin",
+  "veredicto": "El punto exacto donde la saga abrazó el espectáculo puro y encontró su fórmula más entretenida."
  },
  {
   "id": "piratas-del-caribe-la-maldicion-del-perla-negra",
@@ -147,7 +154,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 143,
-  "director": "Gore Verbinski"
+  "director": "Gore Verbinski",
+  "veredicto": "Aventura clásica con ritmo impecable y un personaje icónico que sostiene cada escena."
  },
  {
   "id": "jumanji-en-la-selva",
@@ -166,7 +174,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 119,
-  "director": "Jake Kasdan"
+  "director": "Jake Kasdan",
+  "veredicto": "Una propuesta fresca y muy simpática que cumple con creces como entretenimiento ligero."
  },
  {
   "id": "una-aventura-extraordinaria",
@@ -184,7 +193,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 127,
-  "director": "Ang Lee"
+  "director": "Ang Lee",
+  "veredicto": "Visualmente deslumbrante y con un trasfondo espiritual que permanece mucho después de los créditos."
  },
  {
   "id": "indiana-jones-y-los-cazadores-del-arca-perdida",
@@ -203,7 +213,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 115,
-  "director": "Steven Spielberg"
+  "director": "Steven Spielberg",
+  "veredicto": "El molde definitivo del cine de aventuras: ritmo perfecto, humor y carisma inagotable."
  },
  {
   "id": "la-momia",
@@ -222,7 +233,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 125,
-  "director": "Stephen Sommers"
+  "director": "Stephen Sommers",
+  "veredicto": "Encantadora, nostálgica y con el equilibrio justo entre aventura pulp y diversión sin pretensiones."
  },
  {
   "id": "los-juegos-del-hambre-en-llamas",
@@ -242,7 +254,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 146,
-  "director": "Francis Lawrence"
+  "director": "Francis Lawrence",
+  "veredicto": "Supera a su antecesora en tensión, escala y profundidad emocional."
  },
  {
   "id": "interestelar",
@@ -260,7 +273,8 @@ const PELICULAS = [
    "Paramount+"
   ],
   "duracion": 169,
-  "director": "Christopher Nolan"
+  "director": "Christopher Nolan",
+  "veredicto": "Ambiciosa, emocionante y respaldada por una banda sonora inolvidable que eleva su lado más humano."
  },
  {
   "id": "matrix",
@@ -278,7 +292,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 136,
-  "director": "Lana Wachowski y Lilly Wachowski"
+  "director": "Lana Wachowski y Lilly Wachowski",
+  "veredicto": "Un antes y un después en la ciencia ficción moderna que sigue tan vigente e hipnótica como en su estreno."
  },
  {
   "id": "avatar",
@@ -297,7 +312,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 162,
-  "director": "James Cameron"
+  "director": "James Cameron",
+  "veredicto": "Una experiencia inmersiva de primer orden que brilla por la construcción de su mundo."
  },
  {
   "id": "duna-parte-dos",
@@ -316,7 +332,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 166,
-  "director": "Denis Villeneuve"
+  "director": "Denis Villeneuve",
+  "veredicto": "Ciencia ficción monumental con una puesta en escena imponente que consolida la saga."
  },
  {
   "id": "alien-el-octavo-pasajero",
@@ -334,7 +351,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 117,
-  "director": "Ridley Scott"
+  "director": "Ridley Scott",
+  "veredicto": "Una clase magistral de atmósfera y suspenso espacial que no ha envejecido un solo día."
  },
  {
   "id": "titanes-del-pacifico",
@@ -352,7 +370,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 131,
-  "director": "Guillermo del Toro"
+  "director": "Guillermo del Toro",
+  "veredicto": "Puro espectáculo visual hecho con cariño por el género mecha y los monstruos gigantes."
  },
  {
   "id": "tron-el-legado",
@@ -370,7 +389,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 125,
-  "director": "Joseph Kosinski"
+  "director": "Joseph Kosinski",
+  "veredicto": "Un festín audiovisual hipnótico cuya estética y música compensan con creces su sencillez narrativa."
  },
  {
   "id": "y-donde-estan-las-rubias",
@@ -388,7 +408,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 109,
-  "director": "Keenen Ivory Wayans"
+  "director": "Keenen Ivory Wayans",
+  "veredicto": "Absurda, exagerada y todo un clásico del humor sin filtros para reír sin pensar."
  },
  {
   "id": "son-como-ninos",
@@ -405,7 +426,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 102,
-  "director": "Dennis Dugan"
+  "director": "Dennis Dugan",
+  "veredicto": "Comedia ligera y cercana que funciona por la naturalidad y química de su reparto."
  },
  {
   "id": "que-paso-ayer",
@@ -423,7 +445,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 100,
-  "director": "Todd Phillips"
+  "director": "Todd Phillips",
+  "veredicto": "Una de las comedias más efectivas de su década, con un ritmo enredado que nunca pierde chispa."
  },
  {
   "id": "bad-boys-para-siempre",
@@ -442,7 +465,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 124,
-  "director": "Adil El Arbi y Bilall Fallah"
+  "director": "Adil El Arbi y Bilall Fallah",
+  "veredicto": "Un regreso sorprendentemente sólido que aprovecha al máximo el carisma de su dupla protagonista."
  },
  {
   "id": "ocean-s-8-las-estafadoras",
@@ -460,7 +484,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 110,
-  "director": "Gary Ross"
+  "director": "Gary Ross",
+  "veredicto": "Elegante, ágil y entretenida, ideal para disfrutar un golpe con mucho glamour."
  },
  {
   "id": "una-esposa-de-mentiras",
@@ -477,7 +502,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 117,
-  "director": "Dennis Dugan"
+  "director": "Dennis Dugan",
+  "veredicto": "Simpática y fácil de ver, apoyada en una pareja cómica que siempre funciona."
  },
  {
   "id": "no-se-aceptan-devoluciones",
@@ -495,7 +521,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 122,
-  "director": "Eugenio Derbez"
+  "director": "Eugenio Derbez",
+  "veredicto": "Una montaña rusa emocional que pasa de la carcajada al nudo en la garganta con total naturalidad."
  },
  {
   "id": "lo-imposible",
@@ -513,7 +540,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 114,
-  "director": "J. A. Bayona"
+  "director": "J. A. Bayona",
+  "veredicto": "Angustiante, conmovedora y sostenida por actuaciones entregadas de principio a fin."
  },
  {
   "id": "el-senor-de-los-anillos-el-retorno-del-rey",
@@ -532,7 +560,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 201,
-  "director": "Peter Jackson"
+  "director": "Peter Jackson",
+  "veredicto": "Un desenlace monumental a la altura de la leyenda, emotivo y épico hasta el último minuto."
  },
  {
   "id": "el-hombre-arana-2",
@@ -551,7 +580,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 127,
-  "director": "Sam Raimi"
+  "director": "Sam Raimi",
+  "veredicto": "El equilibrio ideal entre espectáculo superheroico y el drama humano detrás de la máscara."
  },
  {
   "id": "avengers-endgame",
@@ -571,7 +601,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 181,
-  "director": "Anthony Russo y Joe Russo"
+  "director": "Anthony Russo y Joe Russo",
+  "veredicto": "La culminación perfecta para más de una década de historias, hecha para emocionar a lo grande."
  },
  {
   "id": "el-senor-de-los-anillos-la-comunidad-del-anillo",
@@ -590,7 +621,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 178,
-  "director": "Peter Jackson"
+  "director": "Peter Jackson",
+  "veredicto": "El inicio de un viaje inolvidable que estableció el estándar dorado de la fantasía en el cine."
  },
  {
   "id": "harry-potter-y-el-prisionero-de-azkaban",
@@ -609,7 +641,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 142,
-  "director": "Alfonso Cuarón"
+  "director": "Alfonso Cuarón",
+  "veredicto": "El punto de madurez de la saga, con una atmósfera mucho más rica y cinematográfica."
  },
  {
   "id": "el-laberinto-del-fauno",
@@ -628,7 +661,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 118,
-  "director": "Guillermo del Toro"
+  "director": "Guillermo del Toro",
+  "veredicto": "Una fábula oscura, poética y desgarradora que confirma el mejor cine fantástico en español."
  },
  {
   "id": "coraline-y-la-puerta-secreta",
@@ -648,7 +682,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 100,
-  "director": "Henry Selick"
+  "director": "Henry Selick",
+  "veredicto": "Una joya artesanal inquietante y fascinante que atrapa tanto a jóvenes como a adultos."
  },
  {
   "id": "las-cronicas-de-narnia-el-leon-la-bruja-y-el-ropero",
@@ -666,7 +701,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 143,
-  "director": "Andrew Adamson"
+  "director": "Andrew Adamson",
+  "veredicto": "Un relato clásico de fantasía con encanto familiar y una ambientación invernal memorable."
  },
  {
   "id": "star-wars-el-imperio-contraataca",
@@ -685,7 +721,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 124,
-  "director": "Irvin Kershner"
+  "director": "Irvin Kershner",
+  "veredicto": "Más oscura, madura y audaz: la entrega que elevó la saga a mito moderno."
  },
  {
   "id": "el-mundo-magico-de-terabithia",
@@ -704,7 +741,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 96,
-  "director": "Gábor Csupó"
+  "director": "Gábor Csupó",
+  "veredicto": "Sensible, honesta y mucho más profunda de lo que aparenta a primera vista."
  },
  {
   "id": "coco",
@@ -724,7 +762,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 105,
-  "director": "Lee Unkrich y Adrian Molina"
+  "director": "Lee Unkrich y Adrian Molina",
+  "veredicto": "Colorida, entrañable y profundamente emotiva; una carta de amor a la familia y la memoria."
  },
  {
   "id": "shrek-2",
@@ -744,7 +783,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 93,
-  "director": "Andrew Adamson, Kelly Asbury y Conrad Vernon"
+  "director": "Andrew Adamson, Kelly Asbury y Conrad Vernon",
+  "veredicto": "Una secuela brillante que supera a la original en ingenio, ritmo y humor para todas las edades."
  },
  {
   "id": "toy-story-3",
@@ -764,7 +804,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 103,
-  "director": "Lee Unkrich"
+  "director": "Lee Unkrich",
+  "veredicto": "Un cierre conmovedor y redondo que convierte la nostalgia en cine de altísimo nivel."
  },
  {
   "id": "intensa-mente",
@@ -784,7 +825,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 95,
-  "director": "Pete Docter"
+  "director": "Pete Docter",
+  "veredicto": "Ingeniosa, tierna y brillante al traducir emociones complejas en una aventura inolvidable."
  },
  {
   "id": "ratatouille",
@@ -803,7 +845,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 111,
-  "director": "Brad Bird"
+  "director": "Brad Bird",
+  "veredicto": "Encantadora, sofisticada y llena de pasión por el arte de crear algo propio."
  },
  {
   "id": "kung-fu-panda-2",
@@ -823,7 +866,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 91,
-  "director": "Jennifer Yuh Nelson"
+  "director": "Jennifer Yuh Nelson",
+  "veredicto": "Divertida, vibrante y con un corazón dramático mucho más profundo de lo esperado."
  },
  {
   "id": "zootopia",
@@ -843,7 +887,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 108,
-  "director": "Byron Howard y Rich Moore"
+  "director": "Byron Howard y Rich Moore",
+  "veredicto": "Inteligente, ágil y con una dupla protagonista irresistible que funciona a múltiples niveles."
  },
  {
   "id": "titanic",
@@ -861,7 +906,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 194,
-  "director": "James Cameron"
+  "director": "James Cameron",
+  "veredicto": "Un clásico monumental que combina romance épico y espectáculo histórico como pocas películas."
  },
  {
   "id": "diario-de-una-pasion",
@@ -878,7 +924,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 123,
-  "director": "Nick Cassavetes"
+  "director": "Nick Cassavetes",
+  "veredicto": "Romance intenso y nostálgico hecho a medida para quienes disfrutan las grandes historias de amor."
  },
  {
   "id": "orgullo-y-prejuicio",
@@ -896,7 +943,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 129,
-  "director": "Joe Wright"
+  "director": "Joe Wright",
+  "veredicto": "Elegante, romántica y llena de ingenio, con una puesta en escena exquisita."
  },
  {
   "id": "yo-antes-de-ti",
@@ -914,7 +962,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 106,
-  "director": "Thea Sharrock"
+  "director": "Thea Sharrock",
+  "veredicto": "Íntima y emotiva, sostenida por dos protagonistas con una química natural que conmueve."
  },
  {
   "id": "bajo-la-misma-estrella",
@@ -931,7 +980,8 @@ const PELICULAS = [
    "Disney+"
   ],
   "duracion": 126,
-  "director": "Josh Boone"
+  "director": "Josh Boone",
+  "veredicto": "Sincera, luminosa y desgarradora sin caer en el melodrama fácil."
  },
  {
   "id": "la-la-land-una-historia-de-amor",
@@ -950,7 +1000,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 128,
-  "director": "Damien Chazelle"
+  "director": "Damien Chazelle",
+  "veredicto": "Vibrante, melancólica y visualmente arrebatadora; un musical moderno con alma clásica."
  },
  {
   "id": "como-si-fuera-la-primera-vez",
@@ -967,7 +1018,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 99,
-  "director": "Peter Segal"
+  "director": "Peter Segal",
+  "veredicto": "Dulce, simpática y con un encanto romántico que resiste muy bien el paso del tiempo."
  },
  {
   "id": "nosotros",
@@ -985,7 +1037,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 116,
-  "director": "Jordan Peele"
+  "director": "Jordan Peele",
+  "veredicto": "Inquietante, original y llena de simbolismo; terror que se queda dando vueltas en la cabeza."
  },
  {
   "id": "no-respires",
@@ -1003,7 +1056,8 @@ const PELICULAS = [
    "Netflix"
   ],
   "duracion": 88,
-  "director": "Fede Álvarez"
+  "director": "Fede Álvarez",
+  "veredicto": "Un ejercicio de suspenso claustrofóbico que exprime cada rincón de su premisa."
  },
  {
   "id": "scream-vigila-quien-llama",
@@ -1022,7 +1076,8 @@ const PELICULAS = [
    "Paramount+"
   ],
   "duracion": 111,
-  "director": "Wes Craven"
+  "director": "Wes Craven",
+  "veredicto": "Ingeniosa, afilada y fundamental para entender el terror moderno."
  },
  {
   "id": "destino-final",
@@ -1039,7 +1094,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 98,
-  "director": "James Wong"
+  "director": "James Wong",
+  "veredicto": "Un clásico de culto del suspenso adolescente cuya premisa sigue siendo tan ingeniosa como entretenida."
  },
  {
   "id": "rec",
@@ -1056,7 +1112,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 78,
-  "director": "Jaume Balagueró y Paco Plaza"
+  "director": "Jaume Balagueró y Paco Plaza",
+  "veredicto": "Terror directo, asfixiante y tremendamente efectivo que redefine el formato de cámara en mano."
  },
  {
   "id": "12-horas-para-sobrevivir",
@@ -1075,7 +1132,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 103,
-  "director": "James DeMonaco"
+  "director": "James DeMonaco",
+  "veredicto": "Una premisa provocadora que gana pulso cuando lleva la tensión al terreno de la supervivencia."
  },
  {
   "id": "contra-el-huracan",
@@ -1086,14 +1144,15 @@ const PELICULAS = [
    "Drama",
    "Aventura"
   ],
-  "nota": 6.5,
+  "nota": 5.3,
   "sinopsis": "Inspirada en hechos reales, sigue a dos medios hermanos que quedan a bordo de un yate en la bahía de Acapulco cuando el huracán Otis toca tierra.",
   "justificacion": "Se nota el esfuerzo por mostrar un huracán de verdad y está basada en hechos reales. Aun así, la historia se queda corta y no convence del todo.",
   "plataformas": [
    "Netflix"
   ],
   "duracion": 96,
-  "director": "Jorge Michel Grau"
+  "director": "Jorge Michel Grau",
+  "veredicto": "Visualmente intensa en sus secuencias de desastre, aunque algo irregular en su desarrollo dramático."
  },
  {
   "id": "el-conjuro",
@@ -1111,7 +1170,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 112,
-  "director": "James Wan"
+  "director": "James Wan",
+  "veredicto": "Terror clásico ejecutado con maestría, atmósfera impecable y sustos genuinamente memorables."
  },
  {
   "id": "it-eso",
@@ -1130,7 +1190,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 135,
-  "director": "Andy Muschietti"
+  "director": "Andy Muschietti",
+  "veredicto": "Una gran adaptación que triunfa gracias al carisma de su grupo protagonista y a un villano icónico."
  },
  {
   "id": "la-noche-del-demonio",
@@ -1148,7 +1209,8 @@ const PELICULAS = [
    "Prime Video"
   ],
   "duracion": 103,
-  "director": "James Wan"
+  "director": "James Wan",
+  "veredicto": "Efectiva y atmosférica, con una primera mitad sobresaliente en la construcción del miedo."
  },
  {
   "id": "sonrie",
@@ -1166,7 +1228,8 @@ const PELICULAS = [
    "Paramount+"
   ],
   "duracion": 115,
-  "director": "Parker Finn"
+  "director": "Parker Finn",
+  "veredicto": "Inquietante y opresiva, apoyada en una atmósfera psicológica que no suelta al espectador."
  },
  {
   "id": "actividad-paranormal",
@@ -1183,7 +1246,8 @@ const PELICULAS = [
    "Paramount+"
   ],
   "duracion": 86,
-  "director": "Oren Peli"
+  "director": "Oren Peli",
+  "veredicto": "Minimalista e ingeniosa: demuestra que la sugestión asusta mucho más que cualquier efecto."
  },
  {
   "id": "poltergeist-juegos-diabolicos",
@@ -1201,7 +1265,8 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 114,
-  "director": "Tobe Hooper"
+  "director": "Tobe Hooper",
+  "veredicto": "Un clásico imprescindible del terror sobrenatural con encanto ochentero y momentos inolvidables."
  },
  {
   "id": "terrifier-2-el-payaso-siniestro",
@@ -1219,6 +1284,7 @@ const PELICULAS = [
    "HBO Max"
   ],
   "duracion": 138,
-  "director": "Damien Leone"
+  "director": "Damien Leone",
+  "veredicto": "Extrema, sin concesiones y pensada exclusivamente para los fanáticos del slasher más visceral."
  }
 ];

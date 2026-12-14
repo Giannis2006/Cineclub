@@ -19,7 +19,8 @@ const ANIMES = [
   "plataformas": [
    "Crunchyroll",
    "Netflix"
-  ]
+  ],
+  "veredicto": "Un clímax televisivo inolvidable donde cada revelación y cada batalla golpean con máxima intensidad."
  },
  {
   "id": "hunter-x-hunter-2011",
@@ -39,7 +40,8 @@ const ANIMES = [
   "plataformas": [
    "Netflix",
    "Pluto TV"
-  ]
+  ],
+  "veredicto": "Una obra maestra del shonen moderno que brilla por su inteligencia narrativa y evolución de personajes."
  },
  {
   "id": "one-punch-man",
@@ -59,7 +61,8 @@ const ANIMES = [
   "plataformas": [
    "Netflix",
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Sátira brillante y espectáculo visual deslumbrante que convierte cada combate en pura diversión."
  },
  {
   "id": "mazinger-z",
@@ -79,7 +82,8 @@ const ANIMES = [
   "episodios": "92 episodios",
   "plataformas": [
    "Sin confirmar (estuvo en Netflix Latinoamérica desde 2020)"
-  ]
+  ],
+  "veredicto": "Una pieza histórica indispensable cuyo legado sigue vivo en toda la animación japonesa."
  },
  {
   "id": "inuyasha",
@@ -100,7 +104,8 @@ const ANIMES = [
   "plataformas": [
    "Netflix",
    "Pluto TV"
-  ]
+  ],
+  "veredicto": "Un clásico nostálgico con encanto propio que equilibra a la perfección aventura y romance."
  },
  {
   "id": "goblin-slayer",
@@ -119,7 +124,8 @@ const ANIMES = [
   "episodios": "12 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Cruda, directa y enfocada en el lado más implacable de la fantasía oscura."
  },
  {
   "id": "los-caballeros-del-zodiaco-the-lost-canvas",
@@ -139,7 +145,8 @@ const ANIMES = [
   "plataformas": [
    "Crunchyroll",
    "HBO Max"
-  ]
+  ],
+  "veredicto": "Una precuela vibrante y emotiva que hace justicia total al espíritu épico de la franquicia."
  },
  {
   "id": "supercampeones-captain-tsubasa-2018",
@@ -158,7 +165,8 @@ const ANIMES = [
    "Crunchyroll",
    "Netflix",
    "Pluto TV"
-  ]
+  ],
+  "veredicto": "Un regreso respetuoso y entretenido que revive la emoción clásica del fútbol animado."
  },
  {
   "id": "violet-evergarden",
@@ -175,7 +183,8 @@ const ANIMES = [
   "episodios": "13 episodios",
   "plataformas": [
    "Netflix"
-  ]
+  ],
+  "veredicto": "Delicada, visualmente deslumbrante y profundamente humana en cada historia que cuenta."
  },
  {
   "id": "the-seven-deadly-sins-los-cuatro-jinetes-del-apocalipsis",
@@ -194,7 +203,8 @@ const ANIMES = [
   "episodios": "24 episodios",
   "plataformas": [
    "Netflix"
-  ]
+  ],
+  "veredicto": "Una continuación ágil y aventurera que recupera el espíritu ligero de su universo."
  },
  {
   "id": "monster",
@@ -215,7 +225,8 @@ const ANIMES = [
   "plataformas": [
    "Netflix",
    "Anime Onegai"
-  ]
+  ],
+  "veredicto": "Un thriller adulto, absorbente y magistral que atrapa sin necesidad de fantasía ni artificios."
  },
  {
   "id": "code-geass-la-rebelion-de-lelouch-r2",
@@ -235,7 +246,8 @@ const ANIMES = [
   "episodios": "25 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Adictiva, teatral y coronada por uno de los cierres más memorables del anime."
  },
  {
   "id": "fate-zero-segunda-temporada",
@@ -253,7 +265,8 @@ const ANIMES = [
   "episodios": "12 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Fantasía oscura de alto calibre con una factura técnica impecable y gran peso dramático."
  },
  {
   "id": "rascal-does-not-dream-of-bunny-girl-senpai",
@@ -271,7 +284,8 @@ const ANIMES = [
   "episodios": "13 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Ingeniosa, cercana y emocionalmente honesta más allá de su llamativa premisa."
  },
  {
   "id": "tengen-toppa-gurren-lagann",
@@ -290,7 +304,8 @@ const ANIMES = [
   "episodios": "27 episodios",
   "plataformas": [
    "Netflix"
-  ]
+  ],
+  "veredicto": "Un torbellino de épica, optimismo y adrenalina que va siempre un paso más allá."
  },
  {
   "id": "one-piece",
@@ -310,7 +325,8 @@ const ANIMES = [
   "plataformas": [
    "Crunchyroll",
    "Netflix"
-  ]
+  ],
+  "veredicto": "Una aventura irrepetible con una construcción de mundo monumental y un corazón enorme."
  },
  {
   "id": "bleach-guerra-sangrienta-de-los-mil-anos-la-calamidad",
@@ -329,7 +345,8 @@ const ANIMES = [
   "episodios": "10 episodios",
   "plataformas": [
    "Disney+"
-  ]
+  ],
+  "veredicto": "Un regreso triunfal y visualmente impecable que eleva la recta final de la saga."
  },
  {
   "id": "trigun",
@@ -347,7 +364,8 @@ const ANIMES = [
   "episodios": "26 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Carismática, entrañable y con un trasfondo moral más profundo de lo que aparenta al inicio."
  },
  {
   "id": "akame-ga-kill",
@@ -366,7 +384,8 @@ const ANIMES = [
   "episodios": "24 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Ágil y sin miedo a arriesgar, ideal si buscas acción directa con un tono implacable."
  },
  {
   "id": "elfen-lied",
@@ -386,7 +405,8 @@ const ANIMES = [
   "episodios": "13 episodios",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Perturbadora, melancólica y recordada por su fuerte contraste entre ternura y crudeza."
  },
  {
   "id": "frieren-beyond-journey-s-end",
@@ -405,7 +425,8 @@ const ANIMES = [
   "episodios": "28 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Sensible, pausada y magistral: una joya moderna sobre el paso del tiempo y los recuerdos."
  },
  {
   "id": "yu-yu-hakusho-los-guerreros-del-mas-alla",
@@ -424,7 +445,8 @@ const ANIMES = [
   "episodios": "112 episodios",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Un pilar del género que sigue destacando por el carisma de su grupo protagonista."
  },
  {
   "id": "black-clover",
@@ -443,7 +465,8 @@ const ANIMES = [
   "episodios": "170 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Enérgica y perseverante: una aventura clásica de superación que gana fuerza con cada arco."
  },
  {
   "id": "mob-psycho-100-iii",
@@ -462,7 +485,8 @@ const ANIMES = [
   "episodios": "12 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Un desenlace brillante y conmovedor que cierra con maestría el crecimiento de su protagonista."
  },
  {
   "id": "hellsing",
@@ -481,7 +505,8 @@ const ANIMES = [
   "episodios": "13 episodios",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Estilizada, oscura y sostenida por uno de los antihéroes más imponentes del anime."
  },
  {
   "id": "black-jack",
@@ -498,7 +523,8 @@ const ANIMES = [
   "episodios": "12 episodios (OVA)",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Sobria, humana y fascinante; un clásico atemporal del drama médico animado."
  },
  {
   "id": "samurai-x-rurouni-kenshin",
@@ -518,7 +544,8 @@ const ANIMES = [
   "episodios": "94 episodios",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Un referente histórico que combina duelos memorables con una gran historia de redención."
  },
  {
   "id": "konosuba-bendiciones-para-este-mundo-maravilloso-3",
@@ -537,7 +564,8 @@ const ANIMES = [
   "episodios": "11 episodios",
   "plataformas": [
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Comedia desatada con un elenco en estado de gracia que garantiza risas constantes."
  },
  {
   "id": "kingdom-tercera-temporada",
@@ -556,7 +584,8 @@ const ANIMES = [
   "episodios": "26 episodios",
   "plataformas": [
    "Sin confirmar"
-  ]
+  ],
+  "veredicto": "Épica bélica de primer nivel donde cada estrategia y cada choque se sienten monumentales."
  },
  {
   "id": "las-quintillizas-5-toubun-no-hanayome",
@@ -576,6 +605,7 @@ const ANIMES = [
   "plataformas": [
    "Netflix",
    "Crunchyroll"
-  ]
+  ],
+  "veredicto": "Ligera, simpática y entretenida para quienes disfrutan las comedias románticas escolares."
  }
 ];
