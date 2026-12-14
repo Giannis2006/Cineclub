@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acerca de | CineClub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="acerca.css">
+</head>
+<body>
+
+  <!-- Encabezado: copia el mismo bloque de peliculas.html para que sea idéntico -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-in">
+      <a class="logo" href="index.html">CineClub</a>
+      <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="peliculas.html">Películas</a>
+        <a href="series.html">Series</a>
+        <a href="anime.html">Anime</a>
+        <a href="ranking.html">Ranking</a>
+        <a href="acerca.html" class="activo" aria-current="page">Acerca de</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="contenedor">
+        <p class="etiqueta">Acerca de</p>
+        <h1 id="titulo">Reseñas y calificaciones, a tu manera</h1>
+        <p class="lead">CineClub reúne reseñas de películas, series y anime escritas por nuestro equipo. Tú decides tu propia nota del 1 al 10, y solo tú la ves.</p>
+        <div class="acciones">
+          <a class="btn-primario" href="#diario">Ver tu diario</a>
+          <a class="btn-secundario" href="peliculas.html">Explorar películas</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="statTotal">0</strong><span>Títulos que calificaste</span></div>
+          <div class="stat"><strong id="statPromedio">—</strong><span>Tu promedio</span></div>
+          <div class="stat"><strong>Privado</strong><span>Tu diario es solo tuyo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Cómo funciona</h2>
+        <p class="sub">Publicamos las reseñas; tú llevas tu propio registro.</p>
+        <div class="pasos">
+          <article class="paso"><span>01</span><h3>Nosotros reseñamos</h3><p>Cada título tiene su ficha, su sinopsis y la calificación del equipo con su justificación.</p></article>
+          <article class="paso"><span>02</span><h3>Tú calificas</h3><p>En la página de cada título puedes ponerle tu nota del 1 al 10 y escribir una reseña breve.</p></article>
+          <article class="paso"><span>03</span><h3>Todo queda en tu navegador</h3><p>No hay cuentas ni servidor: tus notas se guardan en este dispositivo y nadie más las ve.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="diario">
+      <div class="contenedor">
+        <h2>Tu diario</h2>
+        <p class="sub">Un resumen de lo que has calificado en películas, series y anime.</p>
+        <div class="diario" id="listaDiario"></div>
+        <p class="vacio" id="diarioVacio">Todavía no calificas nada. Abre cualquier título y pon tu primera nota.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>El equipo detrás de CineClub</h2>
+        <p class="sub">Proyecto final de Sistemas Colaborativos · UTP, Centro Regional de Veraguas.</p>
+        <div class="equipo">
+          <!-- Ajusta los roles si el equipo los cambió -->
+          <article class="miembro"><div class="avatar">F</div><h3>Fernando</h3><p>Líder del equipo</p></article>
+          <article class="miembro"><div class="avatar">A</div><h3>Astrid</h3><p>Desarrollo web</p></article>
+          <article class="miembro"><div class="avatar">G</div><h3>Gian</h3><p>Desarrollo web</p></article>
+          <article class="miembro"><div class="avatar">J</div><h3>Johan</h3><p>Desarrollo web</p></article>
+          <article class="miembro"><div class="avatar">F</div><h3>Fabián</h3><p>Desarrollo web</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contacto" id="contacto">
+      <div class="contenedor contacto-grid">
+        <div>
+          <p class="etiqueta">Hablemos</p>
+          <h2>Contacta con el equipo</h2>
+          <p class="sub">¿Quieres sugerir una reseña o reportar un error? Escríbenos.</p>
+          <a class="correo" href="mailto:cineclub@ejemplo.com">cineclub@ejemplo.com →</a>
+          <dl class="datos">
+            <div><dt>Proyecto</dt><dd>CineClub</dd></div>
+            <div><dt>Asignatura</dt><dd>Sistemas Colaborativos</dd></div>
+            <div><dt>Sede</dt><dd>UTP · Veraguas</dd></div>
+          </dl>
+        </div>
+
+        <form id="formContacto" class="formulario" novalidate>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name">
+          <span class="error" id="errNombre"></span>
+
+          <label for="correo">Tu correo</label>
+          <input type="email" id="correo" name="correo" autocomplete="email">
+          <span class="error" id="errCorreo"></span>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+          <span class="error" id="errMensaje"></span>
+
+          <button type="submit" class="boton">Enviar mensaje</button>
+          <p class="exito" id="exito" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+      <div>
+        <a class="logo" href="index.html">CineClub</a>
+        <p>Reseñas y calificaciones de películas, series y anime.</p>
+      </div>
+      <div>
+        <h4>Explorar</h4>
+        <a href="peliculas.html">Películas</a>
+        <a href="series.html">Series</a>
+        <a href="anime.html">Anime</a>
+        <a href="ranking.html">Ranking</a>
+      </div>
+      <div>
+        <h4>CineClub</h4>
+        <a href="acerca.html">Acerca de</a>
+        <a href="#diario">Tu diario</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <div class="redes">
+          <a href="https://github.com/Giannis2006/Cineclub" aria-label="Repositorio en GitHub" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a href="mailto:cineclub@ejemplo.com" aria-label="Correo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+        <p class="pequeno">Universidad Tecnológica de Panamá<br>Centro Regional de Veraguas</p>
+      </div>
+    </div>
+    <p class="copy">© 2026 CineClub · Fernando, Astrid, Gian, Johan y Fabián <button type="button" class="chasquido" id="chasquido" aria-label="Chasquido">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="5" y="11" width="14" height="9" rx="2"/>
+            <rect x="5" y="4.5" width="3" height="9" rx="1.5"/>
+            <rect x="8.6" y="2.5" width="3" height="11" rx="1.5"/>
+            <rect x="12.2" y="3" width="3" height="10.5" rx="1.5"/>
+            <rect x="15.8" y="4.5" width="3" height="9" rx="1.5"/>
+            <rect x="1.5" y="11" width="6" height="3" rx="1.5" transform="rotate(-25 4.5 12.5)"/>
+          </g>
+          <circle cx="12" cy="15.5" r="1.7" fill="#a855f7"/>
+          <circle cx="6.5" cy="6.5" r=".9" fill="#38bdf8"/>
+          <circle cx="10.1" cy="4.8" r=".9" fill="#ef4444"/>
+          <circle cx="13.7" cy="5" r=".9" fill="#22c55e"/>
+          <circle cx="17.3" cy="6.5" r=".9" fill="#facc15"/>
+        </svg>
+      </button></p>
+    <p class="contenedor pista">Psst… esta página guarda tres secretos. Pista 1: haz triple clic en el título principal. Pista 2: escribe cómo se dice «amigo» en élfico. Pista 3: busca un pequeño guantelete en el pie de página.</p>
+  </footer>
+
+  <!-- Easter egg 3: aviso del chasquido -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Easter egg 1: sala oscura -->
+  <div class="foco" id="foco" aria-hidden="true"></div>
+  <button type="button" class="btn-secundario salir-sala" id="salirSala" hidden>Salir de la sala</button>
+
+  <!-- Easter egg 2: puertas -->
+  <div class="puertas" id="puertas" role="dialog" aria-modal="true" aria-labelledby="puertaTitulo" hidden>
+    <div class="hoja izq"></div>
+    <div class="hoja der"></div>
+    <div class="tarjeta-puerta">
+      <h3 id="puertaTitulo">Las puertas se abren</h3>
+      <p>Solo los amigos llegan hasta aquí. Gracias por explorar CineClub: ahora sí, a ver una buena película.</p>
+      <div class="acciones" style="justify-content:center">
+        <a class="btn-primario" href="peliculas.html">Ir a Películas</a>
+        <button type="button" class="btn-secundario" id="cerrarPuertas">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="acerca.js"></script>
+</body>
+</html>

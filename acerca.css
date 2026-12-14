@@ -1,0 +1,165 @@
+/* Acerca de | CineClub (Fabián) — sigue la guía de estilo del equipo */
+:root {
+  /* Fondos */
+  --fondo: #050B18;
+  --cabecera: #071225;
+  --tarjeta: #111D35;
+  --brillo: #174D94;
+  /* Acentos */
+  --cian: #67E8F9;
+  --cian-claro: #A5F3FC;
+  --cian-palido: #CFFAFE;
+  --azul: #3B82F6;
+  /* Texto */
+  --blanco: #FFFFFF;
+  --nav: #CBD5E1;
+  --desc: #94A3B8;
+  --aux: #64748B;
+  --borde: rgba(103, 232, 249, .14);
+  --titulos: "Plus Jakarta Sans", sans-serif;
+  --cuerpo: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--blanco); font-family: var(--cuerpo); line-height: 1.6; }
+h1, h2, h3, h4, .logo { font-family: var(--titulos); margin: 0; }
+a { color: inherit; }
+.contenedor { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Encabezado: marca a la izquierda y enlaces justo al lado */
+.encabezado { position: sticky; top: 0; z-index: 10; background: var(--cabecera); border-bottom: 1px solid var(--borde); }
+.encabezado-in { display: flex; align-items: center; gap: 2.25rem; padding-top: .9rem; padding-bottom: .9rem; }
+.logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: var(--blanco); }
+.menu { display: flex; gap: 1.5rem; }
+.menu a { text-decoration: none; color: var(--nav); font-weight: 500; transition: color .15s; }
+.menu a:hover { color: var(--cian-claro); }
+.menu a.activo { color: var(--blanco); font-weight: 600; }
+.btn-menu { display: none; margin-left: auto; background: none; border: 0; padding: .5rem; cursor: pointer; }
+.btn-menu span { display: block; width: 24px; height: 3px; margin: 4px 0; background: var(--blanco); border-radius: 2px; }
+
+/* Portada */
+.hero { padding: 3.5rem 0 2rem; background: radial-gradient(ellipse 70% 90% at 50% 0%, rgba(23, 77, 148, .75) 0%, transparent 70%); }
+.etiqueta { margin: 0 0 .5rem; color: var(--cian); font-size: .8rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; max-width: 16ch; cursor: default; user-select: none; }
+.lead { max-width: 60ch; color: var(--desc); font-size: 1.1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Botones: principal blanco, secundario con borde */
+.btn-primario, .boton { display: inline-block; padding: .8rem 1.6rem; border: 0; border-radius: 10px; background: var(--blanco); color: var(--fondo); font: 700 1rem var(--cuerpo); text-decoration: none; cursor: pointer; transition: background .15s; }
+.btn-primario:hover, .boton:hover { background: var(--cian-palido); }
+.btn-secundario { display: inline-block; padding: .8rem 1.6rem; border: 1px solid var(--cian); border-radius: 10px; background: transparent; color: var(--blanco); font: 600 1rem var(--cuerpo); text-decoration: none; cursor: pointer; transition: background .15s; }
+.btn-secundario:hover { background: rgba(103, 232, 249, .12); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; background: rgba(17, 29, 53, .7); border: 1px solid var(--borde); border-radius: 16px; }
+.stat { padding: 1.5rem 1rem; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--borde); }
+.stat strong { display: block; font: 800 2rem var(--titulos); color: var(--cian); }
+.stat span { color: var(--desc); font-size: .9rem; }
+
+/* Secciones */
+.seccion { padding: 2.5rem 0; }
+.seccion h2 { font-size: 1.7rem; }
+.sub { color: var(--desc); margin: .35rem 0 1.5rem; }
+
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.paso, .miembro, .item { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 1.25rem; }
+.paso span { color: var(--cian); font: 700 .8rem var(--titulos); }
+.paso h3 { margin: .4rem 0; font-size: 1.1rem; }
+.paso p { margin: 0; color: var(--desc); font-size: .95rem; }
+
+/* Diario */
+.diario { display: grid; gap: .75rem; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: center; }
+.item .tipo { color: var(--cian); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.item h3 { font-size: 1.05rem; }
+.item h3 a { text-decoration: none; }
+.item h3 a:hover { color: var(--cian-claro); }
+.item .nota { grid-row: 1 / span 2; grid-column: 2; font: 800 1.4rem var(--titulos); color: var(--cian); }
+.item .nota small { color: var(--aux); font-size: .8rem; font-weight: 500; }
+.item .texto, .item .fecha { grid-column: 1 / -1; margin: 0; color: var(--desc); font-size: .9rem; }
+.vacio { color: var(--desc); }
+
+/* Equipo */
+.equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.miembro { text-align: center; }
+.avatar { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto .75rem; border-radius: 50%; border: 1px solid var(--borde); background: radial-gradient(circle, var(--brillo), var(--tarjeta)); font: 800 1.4rem var(--titulos); }
+.miembro h3 { font-size: 1.05rem; }
+.miembro p { margin: 0; color: var(--desc); font-size: .9rem; }
+
+/* Contacto */
+.contacto { background: var(--cabecera); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.correo { color: var(--cian); font-weight: 700; text-decoration: none; }
+.correo:hover { color: var(--cian-claro); }
+.datos { margin: 1.5rem 0 0; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: .5rem 1.25rem; }
+.datos div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+.datos div + div { border-top: 1px solid var(--borde); }
+.datos dt { color: var(--aux); }
+.datos dd { margin: 0; font-weight: 700; text-align: right; }
+
+.formulario { display: grid; gap: .3rem; }
+.formulario label { font-weight: 700; margin-top: .6rem; }
+.formulario input, .formulario textarea { width: 100%; padding: .75rem; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); color: var(--blanco); font: inherit; }
+.formulario .invalido { border-color: #ff6b6b; }
+.error { min-height: 1.1rem; color: #ff8a8a; font-size: .85rem; }
+.exito { margin: .5rem 0 0; color: var(--cian-claro); }
+.boton { justify-self: start; margin-top: .75rem; }
+:focus-visible { outline: 3px solid var(--cian); outline-offset: 2px; }
+
+/* Pie de página */
+.pie { padding: 2.5rem 0 1rem; background: var(--fondo); }
+.pie-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2rem; }
+.pie h4 { margin-bottom: .6rem; font-size: 1rem; }
+.pie a { display: block; padding: .15rem 0; color: var(--nav); text-decoration: none; }
+.pie a:hover { color: var(--cian-claro); }
+.pie .logo { display: inline-block; }
+.pie p { color: var(--desc); font-size: .9rem; }
+.redes { display: flex; gap: .6rem; margin-bottom: .75rem; }
+.redes a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--borde); border-radius: 50%; }
+.pequeno { margin: 0; }
+.copy { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--borde); text-align: center; color: var(--aux); font-size: .85rem; }
+.pista { color: var(--aux); font-size: .78rem; }
+
+/* Easter egg 1: sala oscura (un foco sigue al cursor) */
+.foco { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), transparent 0%, rgba(2, 5, 12, .94) 100%); }
+body.sala .foco { opacity: 1; }
+.salir-sala { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; }
+.salir-sala[hidden] { display: none; }
+
+/* Easter egg 2: puertas que se abren */
+.puertas { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(5, 11, 24, .9); overflow: hidden; }
+.puertas[hidden] { display: none; }
+.hoja { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(135deg, var(--tarjeta), var(--cabecera)); border: 1px solid var(--borde); transition: transform 1.4s cubic-bezier(.7, 0, .2, 1); }
+.hoja.izq { left: 0; border-right: 3px solid var(--cian); }
+.hoja.der { right: 0; border-left: 3px solid var(--cian); }
+.puertas.abierta .hoja.izq { transform: translateX(-100%); }
+.puertas.abierta .hoja.der { transform: translateX(100%); }
+.tarjeta-puerta { position: relative; max-width: 420px; margin: 1rem; padding: 2rem; text-align: center; background: var(--tarjeta); border: 1px solid var(--cian); border-radius: 20px; box-shadow: 0 0 60px rgba(103, 232, 249, .35); opacity: 0; transform: scale(.9); transition: opacity .8s .9s, transform .8s .9s; }
+.puertas.abierta .tarjeta-puerta { opacity: 1; transform: scale(1); }
+.tarjeta-puerta h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+.tarjeta-puerta p { color: var(--desc); }
+
+/* Easter egg 3: el chasquido */
+.chasquido { display: inline-grid; place-items: center; vertical-align: middle; margin-left: .5rem; padding: 2px; border: 0; background: none; color: #d4a017; opacity: .4; cursor: pointer; transition: opacity .2s, transform .2s; }
+.chasquido:hover, .chasquido:focus-visible { opacity: 1; transform: scale(1.15); }
+.polvo { opacity: 0; visibility: hidden; pointer-events: none; }
+.particula { position: fixed; z-index: 55; width: 4px; height: 4px; border-radius: 50%; background: var(--cian-claro); pointer-events: none; }
+.aviso { position: fixed; top: 1rem; left: 50%; z-index: 70; max-width: calc(100% - 2rem); padding: .8rem 1.4rem; text-align: center; font-weight: 600; background: var(--tarjeta); border: 1px solid var(--cian); border-radius: 12px; box-shadow: 0 0 40px rgba(103, 232, 249, .3); opacity: 0; transform: translate(-50%, -20px); pointer-events: none; transition: opacity .4s, transform .4s; }
+.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hoja, .tarjeta-puerta, .foco { transition: none; }
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 800px) {
+  .btn-menu { display: block; }
+  .encabezado-in { flex-wrap: wrap; gap: 0; }
+  .menu { display: none; width: 100%; flex-direction: column; gap: .25rem; padding-top: .75rem; }
+  .menu.abierto { display: flex; }
+  .stats { grid-template-columns: 1fr; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--borde); }
+  .contacto-grid, .pie-grid { grid-template-columns: 1fr; }
+}
